@@ -31,6 +31,8 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
 /* Header */
 .header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius-xl);flex-wrap:wrap;gap:16px;backdrop-filter:blur(20px)}
 .header-left{display:flex;align-items:center;gap:16px}
+.back-link{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text-muted);text-decoration:none;font-size:1.1rem;transition:all var(--transition)}
+.back-link:hover{background:rgba(255,255,255,0.08);color:var(--text-primary);border-color:var(--border-glow)}
 .logo-icon{width:48px;height:48px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--accent-teal),var(--accent-blue));display:flex;align-items:center;justify-content:center;color:#000;box-shadow:0 0 24px rgba(100,255,218,0.3);transition:transform var(--transition)}
 .logo-icon:hover{transform:scale(1.08) rotate(-3deg)}
 .header h1{font-size:1.35rem;font-weight:800;letter-spacing:-0.03em;background:linear-gradient(135deg,#fff,#888);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -40,6 +42,12 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
 .formula-badge:hover{background:rgba(255,255,255,0.06);border-color:var(--border-glow)}
 .formula-label{color:var(--text-muted);font-weight:600;text-transform:uppercase;font-size:0.58rem;letter-spacing:0.1em}
 .formula-badge code{font-family:var(--font-mono);color:var(--accent-cyan);font-weight:600;font-size:0.72rem}
+
+/* Type Selector */
+.type-selector{display:flex;align-items:center;gap:4px;padding:4px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--radius-md)}
+.type-btn{padding:6px 12px;border:none;border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);font-family:var(--font);font-size:0.72rem;font-weight:600;cursor:pointer;transition:all var(--transition);white-space:nowrap}
+.type-btn:hover{color:var(--text-secondary);background:rgba(255,255,255,0.04)}
+.type-btn.active{background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));color:white;box-shadow:0 2px 12px rgba(68,138,255,0.3)}
 
 /* Mode Tabs */
 .mode-bar{display:flex;align-items:center;gap:6px;padding:6px;background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius-xl);backdrop-filter:blur(20px)}
@@ -57,12 +65,15 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
 .stepper-btn:first-child{border-radius:var(--radius-sm) 0 0 var(--radius-sm)}
 .stepper-btn:hover{background:rgba(255,255,255,0.08);color:var(--text-primary)}
 .stepper-btn:active{transform:scale(0.95)}
-.input-group input{width:72px;padding:9px 8px;background:var(--bg-secondary);border:1px solid var(--border);border-left:none;border-right:none;color:var(--text-primary);font-family:var(--font-mono);font-size:0.9rem;font-weight:700;outline:none;text-align:center;transition:border-color var(--transition)}
+.input-group input[type="text"],.input-group input[type="number"]{width:90px;padding:9px 8px;background:var(--bg-secondary);border:1px solid var(--border);border-left:none;border-right:none;color:var(--text-primary);font-family:var(--font-mono);font-size:0.9rem;font-weight:700;outline:none;text-align:center;transition:border-color var(--transition)}
 .input-group input:focus{border-color:var(--accent-blue)}
-.input-group input::placeholder{color:var(--text-muted);font-weight:400}
+.input-group input::placeholder{color:var(--text-muted);font-weight:400;font-size:0.78rem}
 .input-group input::-webkit-outer-spin-button,.input-group input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .input-group input[type=number]{-moz-appearance:textfield;appearance:textfield}
 .idx-input{width:52px!important;border-left:1px solid var(--border)!important;border-right:1px solid var(--border)!important;border-radius:0!important}
+.stepper-btn.hidden{display:none}
+.node-data{font-size:0.82rem}
+.node-data.type-string{font-size:0.68rem}
 
 .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;font-family:var(--font);font-size:0.78rem;font-weight:600;border:1px solid transparent;border-radius:var(--radius-sm);cursor:pointer;transition:all var(--transition);white-space:nowrap;position:relative;overflow:hidden}
 .btn::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0.06) 0%,transparent 100%);pointer-events:none;opacity:0;transition:opacity var(--transition)}
@@ -103,6 +114,7 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
 .badge-blue{background:var(--accent-blue-bg);color:var(--accent-blue);border-color:rgba(68,138,255,0.15)}
 .badge-cyan{background:var(--accent-cyan-bg);color:var(--accent-cyan);border-color:rgba(24,255,255,0.15)}
 .badge-purple{background:var(--accent-purple-bg);color:var(--accent-purple);border-color:rgba(179,136,255,0.15)}
+.badge-type{background:var(--accent-purple-bg);color:var(--accent-purple);border-color:rgba(179,136,255,0.15)}
 
 /* ===== Node Chain View ===== */
 .chain-viewport{padding:28px 20px;overflow-x:auto;min-height:160px}
@@ -175,6 +187,7 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
 <div class="app">
     <header class="header">
         <div class="header-left">
+            <a href="../index.html" class="back-link" title="Back to Home">←</a>
             <div class="logo-icon">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="12" r="2.5"/><line x1="7.5" y1="12" x2="16.5" y2="12"/>
@@ -187,9 +200,14 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
             </div>
         </div>
         <div class="header-right">
+            <div class="type-selector" id="typeSelector">
+                <button class="type-btn active" data-type="Integer">Integer</button>
+                <button class="type-btn" data-type="Double">Double</button>
+                <button class="type-btn" data-type="String">String</button>
+                <button class="type-btn" data-type="Character">Char</button>
+            </div>
             <div class="formula-badge"><span class="formula-label">Node</span><code>prev | item | next</code></div>
             <div class="formula-badge"><span class="formula-label">Access</span><code>O(n) traversal</code></div>
-            <div class="formula-badge"><span class="formula-label">Add/Remove ends</span><code>O(1)</code></div>
         </div>
     </header>
 
@@ -206,7 +224,7 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
         <div class="controls-left">
             <div class="input-group">
                 <button class="stepper-btn" id="decBtn" type="button">−</button>
-                <input type="number" id="valueInput" placeholder="val" min="-999" max="999">
+                <input type="text" id="valueInput" placeholder="e.g. 42" autocomplete="off">
                 <button class="stepper-btn" id="incBtn" type="button" style="border-radius:0">+</button>
                 <button id="addFirstBtn" class="btn btn-addFirst">⬅ addFirst</button>
             </div>
@@ -237,6 +255,7 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
         <div class="panel-header">
             <h2>🔗 Doubly-Linked List (Memory Level)</h2>
             <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                <span class="badge badge-type" id="typeLabel">Type: Integer</span>
                 <span class="badge badge-cyan" id="firstLabel">first: null</span>
                 <span class="badge badge-purple" id="lastLabel">last: null</span>
                 <span class="badge badge-blue" id="sizeLabel">size: 0</span>
@@ -274,6 +293,67 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
 </div>
 
 <script>
+/* ===== Data Type Helpers ===== */
+let currentType = 'Integer';
+
+function displayVal(v) {
+    if (v === undefined || v === null) return '';
+    if (currentType === 'String') return `"${v}"`;
+    if (currentType === 'Character') return `'${v}'`;
+    return String(v);
+}
+
+function parseInputValue(raw) {
+    if (raw === '' || raw === undefined || raw === null) return null;
+    switch (currentType) {
+        case 'Integer': { const v = parseInt(raw); return isNaN(v) ? null : v; }
+        case 'Double': { const v = parseFloat(raw); return isNaN(v) ? null : v; }
+        case 'String': return raw;
+        case 'Character': return raw.length === 0 ? null : raw.charAt(0);
+        default: return raw;
+    }
+}
+
+function getTypeError() {
+    switch (currentType) {
+        case 'Integer': return '⚠️ Enter a valid integer (e.g., 42, -7).';
+        case 'Double': return '⚠️ Enter a valid decimal number (e.g., 3.14).';
+        case 'String': return '⚠️ Enter a text value.';
+        case 'Character': return '⚠️ Enter a single character (e.g., A).';
+        default: return '⚠️ Enter a valid value.';
+    }
+}
+
+function getPlaceholder() {
+    switch (currentType) {
+        case 'Integer': return 'e.g. 42';
+        case 'Double': return 'e.g. 3.14';
+        case 'String': return 'e.g. hello';
+        case 'Character': return 'e.g. A';
+        default: return 'value';
+    }
+}
+
+function getSampleValues() {
+    switch (currentType) {
+        case 'Integer': return [10, 20, 30, 40, 50];
+        case 'Double': return [1.5, 2.7, 3.14, 4.0, 5.99];
+        case 'String': return ['Hello', 'World', 'Java', 'List', 'Node'];
+        case 'Character': return ['A', 'B', 'C', 'D', 'E'];
+        default: return [10, 20, 30, 40, 50];
+    }
+}
+
+function getSampleFirstVal() {
+    switch (currentType) {
+        case 'Integer': return 5;
+        case 'Double': return 0.5;
+        case 'String': return 'First';
+        case 'Character': return 'Z';
+        default: return 5;
+    }
+}
+
 /* ===== Doubly-Linked List ===== */
 class DLLNode { constructor(val) { this.val = val; this.prev = null; this.next = null; } }
 class DoublyLinkedList {
@@ -326,7 +406,27 @@ class DoublyLinkedList {
     const chainContainer=$('chainContainer'),emptyState=$('emptyState');
     const infoBar=$('infoBar'),infoText=$('infoText'),logContainer=$('logContainer');
     const firstLabel=$('firstLabel'),lastLabel=$('lastLabel'),sizeLabel=$('sizeLabel');
+    const typeLabel=$('typeLabel');
     const allBtns=[addFirstBtn,addLastBtn,addAtBtn,removeFirstBtn,removeLastBtn,removeAtBtn,getBtn,peekFirstBtn,peekLastBtn,clearBtn,sampleBtn];
+
+    // Type selector
+    document.querySelectorAll('.type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (animating) return;
+            document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentType = btn.dataset.type;
+            typeLabel.textContent = `Type: ${currentType}`;
+            valueInput.placeholder = getPlaceholder();
+            const isNumeric = currentType === 'Integer' || currentType === 'Double';
+            decBtn.classList.toggle('hidden', !isNumeric);
+            incBtn.classList.toggle('hidden', !isNumeric);
+            dll = new DoublyLinkedList();
+            renderChain();
+            logMsg(`Switched to LinkedList<${currentType}>`, 'info');
+            setInfo(`Type changed to <strong>${currentType}</strong>. List cleared.`, '');
+        });
+    });
 
     let dll = new DoublyLinkedList();
     let animating = false;
@@ -396,7 +496,7 @@ class DoublyLinkedList {
                 <span class="node-addr">${addrs[i]}</span>
                 <div class="node-box">
                     <div class="node-ptr prev">${prevAddr}</div>
-                    <div class="node-data">${arr[i]}</div>
+                    <div class="node-data${currentType === 'String' ? ' type-string' : ''}">${displayVal(arr[i])}</div>
                     <div class="node-ptr next">${nextAddr}</div>
                 </div>
             </div>`;
@@ -407,55 +507,61 @@ class DoublyLinkedList {
     }
 
     /* ===== Handlers ===== */
-    function getVal(){const v=parseInt(valueInput.value);if(isNaN(v)){setInfo('⚠️ Enter a valid integer.','');return null}valueInput.value='';valueInput.focus();return v}
+    function getVal(){const raw=valueInput.value.trim();const v=parseInputValue(raw);if(v===null){setInfo(getTypeError(),'');return null}valueInput.value='';valueInput.focus();return v}
     function getIdx(){const v=parseInt(idxInput.value);if(isNaN(v)||v<0){setInfo('⚠️ Enter a valid index ≥ 0.','');return null}return v}
 
-    async function handleAddFirst(){const v=getVal();if(v===null)return;setAnimating(true);dll.addFirst(v);logMsg(`addFirst(${v}). size=${dll.size}`,'add');renderChain(0,'add');setInfo(`✅ <strong>addFirst(${v})</strong> — new node at head. O(1). Size: <strong>${dll.size}</strong>`,'add');await sleep(getDelay());renderChain();setAnimating(false)}
+    async function handleAddFirst(){const v=getVal();if(v===null)return;setAnimating(true);dll.addFirst(v);logMsg(`addFirst(${displayVal(v)}). size=${dll.size}`,'add');renderChain(0,'add');setInfo(`✅ <strong>addFirst(${displayVal(v)})</strong> — new node at head. O(1). Size: <strong>${dll.size}</strong>`,'add');await sleep(getDelay());renderChain();setAnimating(false)}
 
-    async function handleAddLast(){const v=getVal();if(v===null)return;setAnimating(true);dll.addLast(v);logMsg(`addLast(${v}). size=${dll.size}`,'add');renderChain(dll.size-1,'add');setInfo(`✅ <strong>addLast(${v})</strong> — new node at tail. O(1). Size: <strong>${dll.size}</strong>`,'add');await sleep(getDelay());renderChain();setAnimating(false)}
+    async function handleAddLast(){const v=getVal();if(v===null)return;setAnimating(true);dll.addLast(v);logMsg(`addLast(${displayVal(v)}). size=${dll.size}`,'add');renderChain(dll.size-1,'add');setInfo(`✅ <strong>addLast(${displayVal(v)})</strong> — new node at tail. O(1). Size: <strong>${dll.size}</strong>`,'add');await sleep(getDelay());renderChain();setAnimating(false)}
 
     async function handleAddAt(){const v=getVal();const i=getIdx();if(v===null||i===null)return;if(i>dll.size){setInfo(`⚠️ Index ${i} out of bounds. Size = ${dll.size}`,'');return}setAnimating(true);const d=getDelay();
         // Animate traversal
         if(i>0&&i<dll.size){const dir=dll._traverseDir(i);const steps=dir==='first'?i:dll.size-i;setInfo(`🔍 Traversing from <strong>${dir}</strong> (${steps} steps)...`,'get');
         const start=dir==='first'?0:dll.size-1;const step=dir==='first'?1:-1;
         for(let s=start;dir==='first'?s<i:s>i;s+=step){renderChain(s,'traverse');await sleep(d*0.35)}}
-        dll.addAt(i,v);logMsg(`add(${i}, ${v}). size=${dll.size}`,'add');renderChain(i,'add');
-        setInfo(`✅ <strong>add(${i}, ${v})</strong> — inserted. ${i===0||i===dll.size-1?'O(1)':'O(n) traversal'}. Size: <strong>${dll.size}</strong>`,'add');await sleep(d);renderChain();setAnimating(false)}
+        dll.addAt(i,v);logMsg(`add(${i}, ${displayVal(v)}). size=${dll.size}`,'add');renderChain(i,'add');
+        setInfo(`✅ <strong>add(${i}, ${displayVal(v)})</strong> — inserted. ${i===0||i===dll.size-1?'O(1)':'O(n) traversal'}. Size: <strong>${dll.size}</strong>`,'add');await sleep(d);renderChain();setAnimating(false)}
 
-    async function handleRemoveFirst(){if(dll.isEmpty)return;setAnimating(true);renderChain(0,'remove');await sleep(getDelay());const v=dll.removeFirst();logMsg(`removeFirst() → ${v}. size=${dll.size}`,'remove');setInfo(`🗑️ <strong>removeFirst()</strong> → <strong>${v}</strong>. O(1). Size: <strong>${dll.size}</strong>`,'remove');renderChain();setAnimating(false)}
+    async function handleRemoveFirst(){if(dll.isEmpty)return;setAnimating(true);renderChain(0,'remove');await sleep(getDelay());const v=dll.removeFirst();logMsg(`removeFirst() → ${displayVal(v)}. size=${dll.size}`,'remove');setInfo(`🗑️ <strong>removeFirst()</strong> → <strong>${displayVal(v)}</strong>. O(1). Size: <strong>${dll.size}</strong>`,'remove');renderChain();setAnimating(false)}
 
-    async function handleRemoveLast(){if(dll.isEmpty)return;setAnimating(true);renderChain(dll.size-1,'remove');await sleep(getDelay());const v=dll.removeLast();logMsg(`removeLast() → ${v}. size=${dll.size}`,'remove');setInfo(`🗑️ <strong>removeLast()</strong> → <strong>${v}</strong>. O(1). Size: <strong>${dll.size}</strong>`,'remove');renderChain();setAnimating(false)}
+    async function handleRemoveLast(){if(dll.isEmpty)return;setAnimating(true);renderChain(dll.size-1,'remove');await sleep(getDelay());const v=dll.removeLast();logMsg(`removeLast() → ${displayVal(v)}. size=${dll.size}`,'remove');setInfo(`🗑️ <strong>removeLast()</strong> → <strong>${displayVal(v)}</strong>. O(1). Size: <strong>${dll.size}</strong>`,'remove');renderChain();setAnimating(false)}
 
     async function handleRemoveAt(){const i=getIdx();if(i===null)return;if(i>=dll.size){setInfo(`⚠️ Index ${i} out of bounds. Size = ${dll.size}`,'');return}setAnimating(true);const d=getDelay();
         if(i>0&&i<dll.size-1){const dir=dll._traverseDir(i);const steps=dir==='first'?i:dll.size-1-i;setInfo(`🔍 Traversing from <strong>${dir}</strong> (${steps} steps)...`,'get');
         const start=dir==='first'?0:dll.size-1;const step=dir==='first'?1:-1;
         for(let s=start;dir==='first'?s<i:s>i;s+=step){renderChain(s,'traverse');await sleep(d*0.35)}}
-        renderChain(i,'remove');await sleep(d);const v=dll.removeAt(i);logMsg(`remove(${i}) → ${v}. size=${dll.size}`,'remove');
-        setInfo(`🗑️ <strong>remove(${i})</strong> → <strong>${v}</strong>. Size: <strong>${dll.size}</strong>`,'remove');renderChain();setAnimating(false)}
+        renderChain(i,'remove');await sleep(d);const v=dll.removeAt(i);logMsg(`remove(${i}) → ${displayVal(v)}. size=${dll.size}`,'remove');
+        setInfo(`🗑️ <strong>remove(${i})</strong> → <strong>${displayVal(v)}</strong>. Size: <strong>${dll.size}</strong>`,'remove');renderChain();setAnimating(false)}
 
     async function handleGet(){const i=getIdx();if(i===null)return;if(i>=dll.size){setInfo(`⚠️ Index ${i} out of bounds. Size = ${dll.size}`,'');return}setAnimating(true);const d=getDelay();
         const dir=dll._traverseDir(i);const steps=dir==='first'?i:dll.size-1-i;
         setInfo(`🔍 <strong>get(${i})</strong>: traversing from <strong>${dir}</strong> (${steps} hops)...`,'get');
         const start=dir==='first'?0:dll.size-1;const step=dir==='first'?1:-1;
         for(let s=start;dir==='first'?s<=i:s>=i;s+=step){renderChain(s,s===i?'found':'traverse');
-        if(s===i)setInfo(`✅ <strong>get(${i})</strong> → <strong>${dll.get(i)}</strong>. O(n) — took ${steps} step(s) from ${dir}.`,'get');
+        if(s===i)setInfo(`✅ <strong>get(${i})</strong> → <strong>${displayVal(dll.get(i))}</strong>. O(n) — took ${steps} step(s) from ${dir}.`,'get');
         await sleep(d*0.4)}
-        logMsg(`get(${i}) → ${dll.get(i)}`,'get');await sleep(800);renderChain();setAnimating(false)}
+        logMsg(`get(${i}) → ${displayVal(dll.get(i))}`,'get');await sleep(800);renderChain();setAnimating(false)}
 
-    async function handlePeekFirst(){if(dll.isEmpty)return;setAnimating(true);const v=dll.peekFirst();logMsg(`peekFirst() → ${v}`,'peek');setInfo(`🔍 <strong>peekFirst()</strong> → <strong>${v}</strong>. O(1) — just return first.item`,'peek');renderChain(0,'peek');await sleep(1200);renderChain();setAnimating(false)}
+    async function handlePeekFirst(){if(dll.isEmpty)return;setAnimating(true);const v=dll.peekFirst();logMsg(`peekFirst() → ${displayVal(v)}`,'peek');setInfo(`🔍 <strong>peekFirst()</strong> → <strong>${displayVal(v)}</strong>. O(1) — just return first.item`,'peek');renderChain(0,'peek');await sleep(1200);renderChain();setAnimating(false)}
 
-    async function handlePeekLast(){if(dll.isEmpty)return;setAnimating(true);const v=dll.peekLast();logMsg(`peekLast() → ${v}`,'peek');setInfo(`🔍 <strong>peekLast()</strong> → <strong>${v}</strong>. O(1) — just return last.item`,'peek');renderChain(dll.size-1,'peek');await sleep(1200);renderChain();setAnimating(false)}
+    async function handlePeekLast(){if(dll.isEmpty)return;setAnimating(true);const v=dll.peekLast();logMsg(`peekLast() → ${displayVal(v)}`,'peek');setInfo(`🔍 <strong>peekLast()</strong> → <strong>${displayVal(v)}</strong>. O(1) — just return last.item`,'peek');renderChain(dll.size-1,'peek');await sleep(1200);renderChain();setAnimating(false)}
 
     function handleClear(){dll.clear();logMsg('clear()','info');setInfo('🧹 LinkedList cleared.','');renderChain()}
 
-    async function handleSample(){dll=new DoublyLinkedList();renderChain();setAnimating(true);const vals=[10,20,30,40,50];logMsg(`Loading: addLast(${vals.join(', ')}) then addFirst(5)`,'info');const d=getDelay();
+    async function handleSample(){dll=new DoublyLinkedList();renderChain();setAnimating(true);const vals=getSampleValues();const firstVal=getSampleFirstVal();logMsg(`Loading: addLast(${vals.map(v=>displayVal(v)).join(', ')}) then addFirst(${displayVal(firstVal)})`,'info');const d=getDelay();
         for(const v of vals){dll.addLast(v);renderChain(dll.size-1,'add');await sleep(d*0.4);renderChain();await sleep(80)}
-        dll.addFirst(5);renderChain(0,'add');await sleep(d*0.4);renderChain();
-        setInfo(`✅ Loaded: [${dll.toArray().join(' ↔ ')}]. Try <strong>get(3)</strong> to see traversal!`,'add');renderChain();setAnimating(false)}
+        dll.addFirst(firstVal);renderChain(0,'add');await sleep(d*0.4);renderChain();
+        setInfo(`✅ Loaded: [${dll.toArray().map(v=>displayVal(v)).join(' ↔ ')}]. Try <strong>get(3)</strong> to see traversal!`,'add');renderChain();setAnimating(false)}
 
     /* Events */
-    decBtn.addEventListener('click',()=>{const v=parseInt(valueInput.value)||0;valueInput.value=v-1});
-    incBtn.addEventListener('click',()=>{const v=parseInt(valueInput.value)||0;valueInput.value=v+1});
+    decBtn.addEventListener('click',()=>{
+        if(currentType==='Integer'){const v=parseInt(valueInput.value)||0;valueInput.value=v-1}
+        else if(currentType==='Double'){const v=parseFloat(valueInput.value)||0;valueInput.value=(v-0.1).toFixed(1)}
+    });
+    incBtn.addEventListener('click',()=>{
+        if(currentType==='Integer'){const v=parseInt(valueInput.value)||0;valueInput.value=v+1}
+        else if(currentType==='Double'){const v=parseFloat(valueInput.value)||0;valueInput.value=(v+0.1).toFixed(1)}
+    });
     valueInput.addEventListener('keydown',e=>{if(e.key==='Enter'&&!animating){if(currentMode==='stack')handleAddFirst();else handleAddLast()}});
     addFirstBtn.addEventListener('click',handleAddFirst);
     addLastBtn.addEventListener('click',handleAddLast);
@@ -470,6 +576,7 @@ class DoublyLinkedList {
     sampleBtn.addEventListener('click',handleSample);
     clearLogBtn.addEventListener('click',()=>{logContainer.innerHTML='';logMsg('Log cleared.','info')});
     document.querySelectorAll('.mode-tab').forEach(tab=>{tab.addEventListener('click',()=>{if(animating)return;applyMode(tab.dataset.mode);logMsg(`Switched to ${tab.dataset.mode.toUpperCase()} mode`,'info')})});
+    valueInput.placeholder = getPlaceholder();
     applyMode('list'); renderChain();
 })();
 </script>

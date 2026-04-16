@@ -92,6 +92,8 @@ body {
     -webkit-backdrop-filter: blur(20px);
 }
 .header-left { display: flex; align-items: center; gap: 16px; }
+.back-link{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text-muted);text-decoration:none;font-size:1.1rem;transition:all var(--transition)}
+.back-link:hover{background:rgba(255,255,255,0.08);color:var(--text-primary);border-color:var(--border-glow)}
 .logo-icon {
     width: 48px; height: 48px; border-radius: var(--radius-md);
     background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
@@ -155,6 +157,13 @@ body {
 .input-group input::-webkit-outer-spin-button,
 .input-group input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .input-group input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+.stepper-btn.hidden{display:none}
+
+/* ===== Type Selector ===== */
+.type-selector{display:flex;align-items:center;gap:4px;padding:4px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--radius-md)}
+.type-btn{padding:6px 12px;border:none;border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);font-family:var(--font);font-size:0.72rem;font-weight:600;cursor:pointer;transition:all var(--transition);white-space:nowrap}
+.type-btn:hover{color:var(--text-secondary);background:rgba(255,255,255,0.04)}
+.type-btn.active{background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));color:white;box-shadow:0 2px 12px rgba(68,138,255,0.3)}
 
 .btn {
     display: inline-flex; align-items: center; gap: 7px;
@@ -389,6 +398,7 @@ body {
         <!-- Header -->
         <header class="header">
             <div class="header-left">
+                <a href="../index.html" class="back-link" title="Back to Home">←</a>
                 <div class="logo-icon">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/>
@@ -404,6 +414,12 @@ body {
                 </div>
             </div>
             <div class="header-right">
+                <div class="type-selector" id="typeSelector">
+                    <button class="type-btn active" data-type="Integer">Integer</button>
+                    <button class="type-btn" data-type="Double">Double</button>
+                    <button class="type-btn" data-type="String">String</button>
+                    <button class="type-btn" data-type="Character">Char</button>
+                </div>
                 <div class="formula-badge"><span class="formula-label">Parent</span><code>(i − 1) / 2</code></div>
                 <div class="formula-badge"><span class="formula-label">Left</span><code>2i + 1</code></div>
                 <div class="formula-badge"><span class="formula-label">Right</span><code>2i + 2</code></div>
@@ -415,7 +431,7 @@ body {
             <div class="controls-left">
                 <div class="input-group">
                     <button class="stepper-btn" id="decBtn" type="button" aria-label="Decrease value">−</button>
-                    <input type="number" id="valueInput" placeholder="0" min="-999" max="999">
+                    <input type="text" id="valueInput" placeholder="e.g. 42" autocomplete="off">
                     <button class="stepper-btn" id="incBtn" type="button" aria-label="Increase value" style="border-radius:0">+</button>
                     <button id="addBtn" class="btn btn-add">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
@@ -458,6 +474,7 @@ body {
                 <div class="panel-header">
                     <h2>🌳 Tree View (Logical Structure)</h2>
                     <span class="badge" id="sizeLabel">Size: 0</span>
+                    <span class="badge" id="typeLabel" style="background:var(--accent-purple-bg);color:var(--accent-purple);border-color:rgba(179,136,255,0.15)">Type: Integer</span>
                 </div>
                 <div class="tree-container" id="treeContainer">
                     <svg id="treeSvg" class="tree-svg"></svg>
@@ -504,8 +521,65 @@ body {
     </div>
 
     <script>
+/* ===== Data Type Helpers ===== */
+let currentType = 'Integer';
+
+function displayVal(v) {
+    if (v === undefined || v === null) return '';
+    if (currentType === 'String') return `"${v}"`;
+    if (currentType === 'Character') return `'${v}'`;
+    return String(v);
+}
+
+function parseInputValue(raw) {
+    if (raw === '' || raw === undefined || raw === null) return null;
+    switch (currentType) {
+        case 'Integer': { const v = parseInt(raw); return isNaN(v) ? null : v; }
+        case 'Double': { const v = parseFloat(raw); return isNaN(v) ? null : v; }
+        case 'String': return raw;
+        case 'Character': return raw.length === 0 ? null : raw.charAt(0);
+        default: return raw;
+    }
+}
+
+function getTypeError() {
+    switch (currentType) {
+        case 'Integer': return '⚠️ Enter a valid integer (e.g., 42, -7).';
+        case 'Double': return '⚠️ Enter a valid decimal number (e.g., 3.14).';
+        case 'String': return '⚠️ Enter a text value.';
+        case 'Character': return '⚠️ Enter a single character (e.g., A).';
+        default: return '⚠️ Enter a valid value.';
+    }
+}
+
+function getPlaceholder() {
+    switch (currentType) {
+        case 'Integer': return 'e.g. 42';
+        case 'Double': return 'e.g. 3.14';
+        case 'String': return 'e.g. hello';
+        case 'Character': return 'e.g. A';
+        default: return 'value';
+    }
+}
+
+function getSampleValues() {
+    switch (currentType) {
+        case 'Integer': return [10, 5, 30, 20, 25, 18, 9];
+        case 'Double': return [3.14, 1.5, 9.8, 2.7, 6.28, 4.0, 0.5];
+        case 'String': return ['Mango', 'Apple', 'Peach', 'Grape', 'Kiwi', 'Fig', 'Date'];
+        case 'Character': return ['D', 'B', 'G', 'A', 'F', 'C', 'E'];
+        default: return [10, 5, 30, 20, 25, 18, 9];
+    }
+}
+
+function genericCompare(a, b) {
+    if (typeof a === 'number' && typeof b === 'number') return a - b;
+    return String(a).localeCompare(String(b));
+}
+
 /**
  * Binary Heap — supports min-heap and max-heap with operation tracking for animation.
+ * Now supports any Comparable type.
  */
 class BinaryHeap {
     constructor(isMaxHeap = false) {
@@ -514,7 +588,10 @@ class BinaryHeap {
     }
     get size() { return this.heap.length; }
     get isEmpty() { return this.heap.length === 0; }
-    compare(a, b) { return this.isMaxHeap ? b - a : a - b; }
+    compare(a, b) {
+        const cmp = genericCompare(a, b);
+        return this.isMaxHeap ? -cmp : cmp;
+    }
     parentIndex(i) { return Math.floor((i - 1) / 2); }
     leftChildIndex(i) { return 2 * i + 1; }
     rightChildIndex(i) { return 2 * i + 2; }
@@ -602,6 +679,25 @@ class BinaryHeap {
 
     function getDelay() { const s = [1200, 800, 550, 350, 200]; return s[parseInt(speedSlider.value) - 1] || 550; }
     function setAnimating(v) { animating = v; addBtn.disabled = v; pollBtn.disabled = v || heap.isEmpty; peekBtn.disabled = v || heap.isEmpty; clearBtn.disabled = v; sampleBtn.disabled = v; heapToggle.disabled = v; }
+
+    // Type selector
+    document.querySelectorAll('.type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (animating) return;
+            document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentType = btn.dataset.type;
+            $('typeLabel').textContent = `Type: ${currentType}`;
+            valueInput.placeholder = getPlaceholder();
+            const isNumeric = currentType === 'Integer' || currentType === 'Double';
+            decBtn.classList.toggle('hidden', !isNumeric);
+            incBtn.classList.toggle('hidden', !isNumeric);
+            heap = new BinaryHeap(heapToggle.checked);
+            fullRender();
+            log(`Switched to PriorityQueue<${currentType}>`, 'info');
+            setInfo(`Type changed to <strong>${currentType}</strong>. Heap cleared.`, '');
+        });
+    });
 
     function log(message, type = 'info') {
         const e = document.createElement('div');
@@ -720,16 +816,22 @@ class BinaryHeap {
         }
     }
 
-    async function handleAdd() { const v = parseInt(valueInput.value); if (isNaN(v)) { setInfo('⚠️ Enter a valid integer value.', ''); return; } valueInput.value = ''; valueInput.focus(); setAnimating(true); const ops = heap.insert(v); log(`pq.add(${v})`, 'add'); await animateOps(ops, 'add'); setInfo(`✅ <strong>${v}</strong> added successfully. Heap size: <strong>${heap.size}</strong>`, 'add'); fullRender(); setAnimating(false); }
-    async function handlePoll() { if (heap.isEmpty) return; setAnimating(true); const r = heap.poll(); log(`pq.poll() → ${r.value}`, 'poll'); await animateOps(r.ops, 'poll'); setInfo(`🗑️ <strong>poll()</strong> returned <strong>${r.value}</strong>. Heap size: <strong>${heap.size}</strong>`, 'poll'); fullRender(); setAnimating(false); }
-    async function handlePeek() { if (heap.isEmpty) return; setAnimating(true); const v = heap.peek(); log(`pq.peek() → ${v}`, 'peek'); setInfo(`🔍 <strong>peek()</strong> → <strong>${v}</strong> (root element, NOT removed). O(1) operation.`, 'peek'); renderTree(heap.toArray(), { peek: [0] }); renderArray(heap.toArray(), { highlight: [0] }); await sleep(1500); fullRender(); setAnimating(false); }
+    async function handleAdd() { const raw = valueInput.value.trim(); const v = parseInputValue(raw); if (v === null) { setInfo(getTypeError(), ''); return; } valueInput.value = ''; valueInput.focus(); setAnimating(true); const ops = heap.insert(v); log(`pq.add(${displayVal(v)})`, 'add'); await animateOps(ops, 'add'); setInfo(`✅ <strong>${displayVal(v)}</strong> added successfully. Heap size: <strong>${heap.size}</strong>`, 'add'); fullRender(); setAnimating(false); }
+    async function handlePoll() { if (heap.isEmpty) return; setAnimating(true); const r = heap.poll(); log(`pq.poll() → ${displayVal(r.value)}`, 'poll'); await animateOps(r.ops, 'poll'); setInfo(`🗑️ <strong>poll()</strong> returned <strong>${displayVal(r.value)}</strong>. Heap size: <strong>${heap.size}</strong>`, 'poll'); fullRender(); setAnimating(false); }
+    async function handlePeek() { if (heap.isEmpty) return; setAnimating(true); const v = heap.peek(); log(`pq.peek() → ${displayVal(v)}`, 'peek'); setInfo(`🔍 <strong>peek()</strong> → <strong>${displayVal(v)}</strong> (root element, NOT removed). O(1) operation.`, 'peek'); renderTree(heap.toArray(), { peek: [0] }); renderArray(heap.toArray(), { highlight: [0] }); await sleep(1500); fullRender(); setAnimating(false); }
     function handleClear() { heap.clear(); log('pq.clear() — All elements removed', 'info'); setInfo('🧹 Heap cleared. Add elements to begin.', ''); fullRender(); }
-    async function handleSample() { heap.clear(); fullRender(); setAnimating(true); const vals = [10, 5, 30, 20, 25, 18, 9]; log(`Loading class example: [${vals.join(', ')}]`, 'info'); setInfo(`Loading class example: <strong>[${vals.join(', ')}]</strong>`, 'add'); await sleep(500); for (const v of vals) { const ops = heap.insert(v); log(`pq.add(${v})`, 'add'); await animateOps(ops, 'add'); fullRender(); await sleep(200); } setInfo(`✅ Sample loaded. Heap: <strong>[${heap.toArray().join(', ')}]</strong> — Try <strong>poll()</strong> to see sorted output!`, 'add'); fullRender(); setAnimating(false); }
+    async function handleSample() { heap.clear(); fullRender(); setAnimating(true); const vals = getSampleValues(); log(`Loading example: [${vals.map(v=>displayVal(v)).join(', ')}]`, 'info'); setInfo(`Loading example: <strong>[${vals.map(v=>displayVal(v)).join(', ')}]</strong>`, 'add'); await sleep(500); for (const v of vals) { const ops = heap.insert(v); log(`pq.add(${displayVal(v)})`, 'add'); await animateOps(ops, 'add'); fullRender(); await sleep(200); } setInfo(`✅ Sample loaded. Heap: <strong>[${heap.toArray().map(v=>displayVal(v)).join(', ')}]</strong> — Try <strong>poll()</strong> to see sorted output!`, 'add'); fullRender(); setAnimating(false); }
     function handleToggle() { const m = heapToggle.checked; minLabel.classList.toggle('active', !m); maxLabel.classList.toggle('active', m); const vals = heap.toArray(); heap = new BinaryHeap(m); for (const v of vals) heap.insert(v); log(`Switched to ${m ? 'MAX' : 'MIN'}-Heap mode${vals.length ? '. Rebuilt heap.' : '.'}`, 'info'); setInfo(`Switched to <strong>${m ? 'Max-Heap' : 'Min-Heap'}</strong> mode. ${m ? 'Largest' : 'Smallest'} element at root.`, ''); fullRender(); }
 
     // Stepper buttons for value increment/decrement
-    decBtn.addEventListener('click', () => { const v = parseInt(valueInput.value) || 0; valueInput.value = v - 1; valueInput.focus(); });
-    incBtn.addEventListener('click', () => { const v = parseInt(valueInput.value) || 0; valueInput.value = v + 1; valueInput.focus(); });
+    decBtn.addEventListener('click', () => {
+        if(currentType==='Integer'){const v=parseInt(valueInput.value)||0;valueInput.value=v-1;valueInput.focus()}
+        else if(currentType==='Double'){const v=parseFloat(valueInput.value)||0;valueInput.value=(v-0.1).toFixed(1);valueInput.focus()}
+    });
+    incBtn.addEventListener('click', () => {
+        if(currentType==='Integer'){const v=parseInt(valueInput.value)||0;valueInput.value=v+1;valueInput.focus()}
+        else if(currentType==='Double'){const v=parseFloat(valueInput.value)||0;valueInput.value=(v+0.1).toFixed(1);valueInput.focus()}
+    });
 
     valueInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !animating) handleAdd(); });
     addBtn.addEventListener('click', handleAdd);
@@ -742,6 +844,7 @@ class BinaryHeap {
 
     let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => fullRender(), 150); });
     minLabel.classList.add('active');
+    valueInput.placeholder = getPlaceholder();
     fullRender();
 })();
     </script>

@@ -60,6 +60,8 @@ body { font-family: var(--font); background: var(--bg-primary); color: var(--tex
 /* ===== Header ===== */
 .header { display: flex; align-items: center; justify-content: space-between; padding: 20px 28px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-xl); flex-wrap: wrap; gap: 16px; backdrop-filter: blur(20px); }
 .header-left { display: flex; align-items: center; gap: 16px; }
+.back-link{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text-muted);text-decoration:none;font-size:1.1rem;transition:all var(--transition)}
+.back-link:hover{background:rgba(255,255,255,0.08);color:var(--text-primary);border-color:var(--border-glow)}
 .logo-icon { width: 48px; height: 48px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--accent-cyan), var(--accent-blue)); display: flex; align-items: center; justify-content: center; color: white; box-shadow: var(--shadow-glow-cyan); transition: transform var(--transition); }
 .logo-icon:hover { transform: scale(1.08) rotate(-3deg); }
 .header h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(135deg, #fff 0%, #888 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
@@ -69,6 +71,12 @@ body { font-family: var(--font); background: var(--bg-primary); color: var(--tex
 .formula-badge:hover { background: rgba(255,255,255,0.06); border-color: var(--border-glow); }
 .formula-label { color: var(--text-muted); font-weight: 600; text-transform: uppercase; font-size: 0.58rem; letter-spacing: 0.1em; }
 .formula-badge code { font-family: var(--font-mono); color: var(--accent-cyan); font-weight: 600; font-size: 0.72rem; }
+
+/* ===== Type Selector ===== */
+.type-selector{display:flex;align-items:center;gap:4px;padding:4px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--radius-md)}
+.type-btn{padding:6px 12px;border:none;border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);font-family:var(--font);font-size:0.72rem;font-weight:600;cursor:pointer;transition:all var(--transition);white-space:nowrap}
+.type-btn:hover{color:var(--text-secondary);background:rgba(255,255,255,0.04)}
+.type-btn.active{background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));color:white;box-shadow:0 2px 12px rgba(68,138,255,0.3)}
 
 /* ===== Mode Tabs ===== */
 .mode-bar { display: flex; align-items: center; gap: 6px; padding: 6px; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-xl); backdrop-filter: blur(20px); }
@@ -86,7 +94,8 @@ body { font-family: var(--font); background: var(--bg-primary); color: var(--tex
 .stepper-btn:first-child { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
 .stepper-btn:hover { background: rgba(255,255,255,0.08); color: var(--text-primary); }
 .stepper-btn:active { background: rgba(255,255,255,0.12); transform: scale(0.95); }
-.input-group input { width: 72px; padding: 9px 8px; background: var(--bg-secondary); border: 1px solid var(--border); border-left: none; border-right: none; color: var(--text-primary); font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; outline: none; text-align: center; transition: border-color var(--transition); }
+.input-group input[type="text"],.input-group input[type="number"] { width: 90px; padding: 9px 8px; background: var(--bg-secondary); border: 1px solid var(--border); border-left: none; border-right: none; color: var(--text-primary); font-family: var(--font-mono); font-size: 0.9rem; font-weight: 700; outline: none; text-align: center; transition: border-color var(--transition); }
+.stepper-btn.hidden{display:none}
 .input-group input:focus { border-color: var(--accent-blue); }
 .input-group input::placeholder { color: var(--text-muted); font-weight: 400; }
 .input-group input::-webkit-outer-spin-button, .input-group input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
@@ -129,6 +138,7 @@ body { font-family: var(--font); background: var(--bg-primary); color: var(--tex
 .badge { font-size: 0.68rem; font-weight: 600; padding: 4px 12px; background: var(--accent-blue-bg); color: var(--accent-blue); border-radius: var(--radius-full); border: 1px solid rgba(68,138,255,0.15); }
 .badge-cyan { background: var(--accent-cyan-bg); color: var(--accent-cyan); border-color: rgba(24,255,255,0.15); }
 .badge-purple { background: var(--accent-purple-bg); color: var(--accent-purple); border-color: rgba(179,136,255,0.15); }
+.badge-type{background:var(--accent-purple-bg);color:var(--accent-purple);border-color:rgba(179,136,255,0.15)}
 .code-hint { font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-muted); padding: 4px 10px; background: rgba(255,255,255,0.03); border-radius: var(--radius-sm); border: 1px solid var(--border); }
 
 /* ===== Circular View ===== */
@@ -202,6 +212,7 @@ body { font-family: var(--font); background: var(--bg-primary); color: var(--tex
         <!-- Header -->
         <header class="header">
             <div class="header-left">
+                <a href="../index.html" class="back-link" title="Back to Home">←</a>
                 <div class="logo-icon">
                     <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <circle cx="12" cy="12" r="10"/>
@@ -215,7 +226,12 @@ body { font-family: var(--font); background: var(--bg-primary); color: var(--tex
                 </div>
             </div>
             <div class="header-right">
-                <div class="formula-badge"><span class="formula-label">Head</span><code>elements[head]</code></div>
+                <div class="type-selector" id="typeSelector">
+                    <button class="type-btn active" data-type="Integer">Integer</button>
+                    <button class="type-btn" data-type="Double">Double</button>
+                    <button class="type-btn" data-type="String">String</button>
+                    <button class="type-btn" data-type="Character">Char</button>
+                </div>
                 <div class="formula-badge"><span class="formula-label">Wrap</span><code>(i + 1) & (len - 1)</code></div>
                 <div class="formula-badge"><span class="formula-label">Capacity</span><code>Power of 2</code></div>
             </div>
@@ -239,7 +255,7 @@ body { font-family: var(--font); background: var(--bg-primary); color: var(--tex
             <div class="controls-left">
                 <div class="input-group">
                     <button class="stepper-btn" id="decBtn" type="button" aria-label="Decrease">−</button>
-                    <input type="number" id="valueInput" placeholder="0" min="-999" max="999">
+                    <input type="text" id="valueInput" placeholder="e.g. 42" autocomplete="off">
                     <button class="stepper-btn" id="incBtn" type="button" aria-label="Increase" style="border-radius:0">+</button>
                     <button id="addFirstBtn" class="btn btn-addFirst">⬅ addFirst</button>
                 </div>
@@ -268,6 +284,7 @@ body { font-family: var(--font); background: var(--bg-primary); color: var(--tex
                 <div class="panel-header">
                     <h2>🔄 Circular Buffer View (Memory Layout)</h2>
                     <div style="display:flex;gap:8px;align-items:center;">
+                        <span class="badge badge-type" id="typeLabel">Type: Integer</span>
                         <span class="badge badge-cyan" id="headLabel">Head: 0</span>
                         <span class="badge badge-purple" id="tailLabel">Tail: 0</span>
                         <span class="badge" id="sizeLabel">Size: 0 / 16</span>
@@ -318,6 +335,67 @@ body { font-family: var(--font); background: var(--bg-primary); color: var(--tex
     </div>
 
 <script>
+/* ===== Data Type Helpers ===== */
+let currentType = 'Integer';
+
+function displayVal(v) {
+    if (v === undefined || v === null) return '';
+    if (currentType === 'String') return `"${v}"`;
+    if (currentType === 'Character') return `'${v}'`;
+    return String(v);
+}
+
+function parseInputValue(raw) {
+    if (raw === '' || raw === undefined || raw === null) return null;
+    switch (currentType) {
+        case 'Integer': { const v = parseInt(raw); return isNaN(v) ? null : v; }
+        case 'Double': { const v = parseFloat(raw); return isNaN(v) ? null : v; }
+        case 'String': return raw;
+        case 'Character': return raw.length === 0 ? null : raw.charAt(0);
+        default: return raw;
+    }
+}
+
+function getTypeError() {
+    switch (currentType) {
+        case 'Integer': return '⚠️ Enter a valid integer (e.g., 42, -7).';
+        case 'Double': return '⚠️ Enter a valid decimal number (e.g., 3.14).';
+        case 'String': return '⚠️ Enter a text value.';
+        case 'Character': return '⚠️ Enter a single character (e.g., A).';
+        default: return '⚠️ Enter a valid value.';
+    }
+}
+
+function getPlaceholder() {
+    switch (currentType) {
+        case 'Integer': return 'e.g. 42';
+        case 'Double': return 'e.g. 3.14';
+        case 'String': return 'e.g. hello';
+        case 'Character': return 'e.g. A';
+        default: return 'value';
+    }
+}
+
+function getSampleValues() {
+    switch (currentType) {
+        case 'Integer': return [10, 20, 30, 40, 50];
+        case 'Double': return [1.5, 2.7, 3.14, 4.0, 5.99];
+        case 'String': return ['Hello', 'World', 'Java', 'Deque', 'Code'];
+        case 'Character': return ['A', 'B', 'C', 'D', 'E'];
+        default: return [10, 20, 30, 40, 50];
+    }
+}
+
+function getFrontVals() {
+    switch (currentType) {
+        case 'Integer': return [5, 1];
+        case 'Double': return [0.5, 0.1];
+        case 'String': return ['First', 'Zero'];
+        case 'Character': return ['Y', 'Z'];
+        default: return [5, 1];
+    }
+}
+
 /**
  * Circular ArrayDeque — mirrors Java's ArrayDeque internals.
  * Uses power-of-2 capacity with bitwise wrap-around.
@@ -335,9 +413,6 @@ class CircularDeque {
     _doubleCapacity() {
         const oldcap = this.capacity, newcap = oldcap * 2;
         const newArr = new Array(newcap).fill(null);
-        // When _doubleCapacity is called, head === tail meaning the array is
-        // completely full, so the number of elements equals oldcap (not this.size
-        // which would incorrectly return 0 because head === tail).
         const sz = oldcap;
         for (let i = 0; i < sz; i++) newArr[i] = this.elements[(this.head + i) & (oldcap - 1)];
         this.elements = newArr;
@@ -351,7 +426,7 @@ class CircularDeque {
         const ops = [];
         this.head = (this.head - 1 + this.capacity) & (this.capacity - 1);
         this.elements[this.head] = val;
-        ops.push({ type: 'add', position: 'first', index: this.head, value: val, head: this.head, tail: this.tail, snapshot: [...this.elements], message: `addFirst(${val}): head moved to index ${this.head}, placed ${val}` });
+        ops.push({ type: 'add', position: 'first', index: this.head, value: val, head: this.head, tail: this.tail, snapshot: [...this.elements], message: `addFirst(${displayVal(val)}): head moved to index ${this.head}` });
         if (this.head === this.tail) {
             const r = this._doubleCapacity();
             ops.push({ type: 'resize', oldCap: r.oldCap, newCap: r.newCap, head: this.head, tail: this.tail, snapshot: [...this.elements], message: `Capacity doubled: ${r.oldCap} → ${r.newCap}. Array rebuilt, head=0, tail=${this.tail}` });
@@ -364,7 +439,7 @@ class CircularDeque {
         this.elements[this.tail] = val;
         const placedAt = this.tail;
         this.tail = (this.tail + 1) & (this.capacity - 1);
-        ops.push({ type: 'add', position: 'last', index: placedAt, value: val, head: this.head, tail: this.tail, snapshot: [...this.elements], message: `addLast(${val}): placed ${val} at index ${placedAt}, tail moved to ${this.tail}` });
+        ops.push({ type: 'add', position: 'last', index: placedAt, value: val, head: this.head, tail: this.tail, snapshot: [...this.elements], message: `addLast(${displayVal(val)}): placed at index ${placedAt}, tail moved to ${this.tail}` });
         if (this.head === this.tail) {
             const r = this._doubleCapacity();
             ops.push({ type: 'resize', oldCap: r.oldCap, newCap: r.newCap, head: this.head, tail: this.tail, snapshot: [...this.elements], message: `Capacity doubled: ${r.oldCap} → ${r.newCap}. Array rebuilt, head=0, tail=${this.tail}` });
@@ -379,7 +454,7 @@ class CircularDeque {
         const oldHead = this.head;
         this.elements[this.head] = null;
         this.head = (this.head + 1) & (this.capacity - 1);
-        ops.push({ type: 'remove', position: 'first', index: oldHead, value: val, head: this.head, tail: this.tail, snapshot: [...this.elements], message: `removeFirst(): removed ${val} from index ${oldHead}, head moved to ${this.head}` });
+        ops.push({ type: 'remove', position: 'first', index: oldHead, value: val, head: this.head, tail: this.tail, snapshot: [...this.elements], message: `removeFirst(): removed ${displayVal(val)} from index ${oldHead}, head moved to ${this.head}` });
         return { value: val, ops };
     }
 
@@ -390,7 +465,7 @@ class CircularDeque {
         const val = this.elements[this.tail];
         const removedAt = this.tail;
         this.elements[this.tail] = null;
-        ops.push({ type: 'remove', position: 'last', index: removedAt, value: val, head: this.head, tail: this.tail, snapshot: [...this.elements], message: `removeLast(): removed ${val} from index ${removedAt}, tail moved to ${this.tail}` });
+        ops.push({ type: 'remove', position: 'last', index: removedAt, value: val, head: this.head, tail: this.tail, snapshot: [...this.elements], message: `removeLast(): removed ${displayVal(val)} from index ${removedAt}, tail moved to ${this.tail}` });
         return { value: val, ops };
     }
 
@@ -418,6 +493,26 @@ class CircularDeque {
     const infoBar = $('infoBar'), infoText = $('infoText');
     const logContainer = $('logContainer');
     const headLabel = $('headLabel'), tailLabel = $('tailLabel'), sizeLabel = $('sizeLabel');
+    const typeLabel = $('typeLabel');
+
+    // Type selector
+    document.querySelectorAll('.type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (animating) return;
+            document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentType = btn.dataset.type;
+            typeLabel.textContent = `Type: ${currentType}`;
+            valueInput.placeholder = getPlaceholder();
+            const isNumeric = currentType === 'Integer' || currentType === 'Double';
+            decBtn.classList.toggle('hidden', !isNumeric);
+            incBtn.classList.toggle('hidden', !isNumeric);
+            deque = new CircularDeque(16);
+            fullRender();
+            log(`Switched to ArrayDeque<${currentType}>`, 'info');
+            setInfo(`Type changed to <strong>${currentType}</strong>. Deque cleared.`, '');
+        });
+    });
 
     const allBtns = [addFirstBtn, addLastBtn, removeFirstBtn, removeLastBtn, peekFirstBtn, peekLastBtn, clearBtn, sampleBtn];
     let deque = new CircularDeque(16);
@@ -545,7 +640,7 @@ class CircularDeque {
             ctx.fillStyle = textColor;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
-            ctx.fillText(val !== null ? String(val) : '', tx, ty);
+            ctx.fillText(val !== null ? displayVal(val) : '', tx, ty);
 
             // Index label
             const lx = cx + Math.cos(midAngle) * (innerR - 14);
@@ -628,7 +723,7 @@ class CircularDeque {
             let ptrs = '';
             if (i === h && sz > 0) ptrs += '<span class="ptr-label head-label">H</span>';
             if (i === t) ptrs += '<span class="ptr-label tail-label">T</span>';
-            html += `<div class="array-cell"><div class="array-value ${cls}">${val !== null ? val : ''}</div><span class="array-index">${i}</span>${ptrs}</div>`;
+            html += `<div class="array-cell"><div class="array-value ${cls}">${val !== null ? displayVal(val) : ''}</div><span class="array-index">${i}</span>${ptrs}</div>`;
         }
         html += '<span class="array-bracket">]</span></div>';
         arrayContainer.innerHTML = html;
@@ -649,12 +744,12 @@ class CircularDeque {
         for (const op of ops) {
             if (op.type === 'add') {
                 fullRender({ addIndex: op.index });
-                setInfo(`<strong>${op.position === 'first' ? 'addFirst' : 'addLast'}(${op.value})</strong> — Placed at index <strong>${op.index}</strong>. Head=${op.head}, Tail=${op.tail}`, 'add');
+                setInfo(`<strong>${op.position === 'first' ? 'addFirst' : 'addLast'}(${displayVal(op.value)})</strong> — Placed at index <strong>${op.index}</strong>. Head=${op.head}, Tail=${op.tail}`, 'add');
                 log(op.message, 'add');
                 await sleep(d);
             } else if (op.type === 'remove') {
                 fullRender({ removeIndex: op.index });
-                setInfo(`<strong>${op.position === 'first' ? 'removeFirst' : 'removeLast'}()</strong> → <strong>${op.value}</strong> from index ${op.index}. Head=${op.head}, Tail=${op.tail}`, 'remove');
+                setInfo(`<strong>${op.position === 'first' ? 'removeFirst' : 'removeLast'}()</strong> → <strong>${displayVal(op.value)}</strong> from index ${op.index}. Head=${op.head}, Tail=${op.tail}`, 'remove');
                 log(op.message, 'remove');
                 await sleep(d);
             } else if (op.type === 'resize') {
@@ -667,16 +762,16 @@ class CircularDeque {
     }
 
     /* ===== Handlers ===== */
-    function getVal() { const v = parseInt(valueInput.value); if (isNaN(v)) { setInfo('⚠️ Enter a valid integer.', ''); return null; } valueInput.value = ''; valueInput.focus(); return v; }
+    function getVal() { const raw = valueInput.value.trim(); const v = parseInputValue(raw); if (v === null) { setInfo(getTypeError(), ''); return null; } valueInput.value = ''; valueInput.focus(); return v; }
 
-    async function handleAddFirst() { const v = getVal(); if (v === null) return; setAnimating(true); const ops = deque.addFirst(v); await animateOps(ops, 'add'); setInfo(`✅ <strong>${v}</strong> added to front. Size: <strong>${deque.size}</strong>`, 'add'); fullRender(); setAnimating(false); }
-    async function handleAddLast() { const v = getVal(); if (v === null) return; setAnimating(true); const ops = deque.addLast(v); await animateOps(ops, 'add'); setInfo(`✅ <strong>${v}</strong> added to back. Size: <strong>${deque.size}</strong>`, 'add'); fullRender(); setAnimating(false); }
+    async function handleAddFirst() { const v = getVal(); if (v === null) return; setAnimating(true); const ops = deque.addFirst(v); await animateOps(ops, 'add'); setInfo(`✅ <strong>${displayVal(v)}</strong> added to front. Size: <strong>${deque.size}</strong>`, 'add'); fullRender(); setAnimating(false); }
+    async function handleAddLast() { const v = getVal(); if (v === null) return; setAnimating(true); const ops = deque.addLast(v); await animateOps(ops, 'add'); setInfo(`✅ <strong>${displayVal(v)}</strong> added to back. Size: <strong>${deque.size}</strong>`, 'add'); fullRender(); setAnimating(false); }
 
-    async function handleRemoveFirst() { if (deque.isEmpty) return; setAnimating(true); const r = deque.removeFirst(); await animateOps(r.ops, 'remove'); setInfo(`🗑️ <strong>removeFirst()</strong> → <strong>${r.value}</strong>. Size: <strong>${deque.size}</strong>`, 'remove'); fullRender(); setAnimating(false); }
-    async function handleRemoveLast() { if (deque.isEmpty) return; setAnimating(true); const r = deque.removeLast(); await animateOps(r.ops, 'remove'); setInfo(`🗑️ <strong>removeLast()</strong> → <strong>${r.value}</strong>. Size: <strong>${deque.size}</strong>`, 'remove'); fullRender(); setAnimating(false); }
+    async function handleRemoveFirst() { if (deque.isEmpty) return; setAnimating(true); const r = deque.removeFirst(); await animateOps(r.ops, 'remove'); setInfo(`🗑️ <strong>removeFirst()</strong> → <strong>${displayVal(r.value)}</strong>. Size: <strong>${deque.size}</strong>`, 'remove'); fullRender(); setAnimating(false); }
+    async function handleRemoveLast() { if (deque.isEmpty) return; setAnimating(true); const r = deque.removeLast(); await animateOps(r.ops, 'remove'); setInfo(`🗑️ <strong>removeLast()</strong> → <strong>${displayVal(r.value)}</strong>. Size: <strong>${deque.size}</strong>`, 'remove'); fullRender(); setAnimating(false); }
 
-    async function handlePeekFirst() { if (deque.isEmpty) return; setAnimating(true); const v = deque.peekFirst(); log(`peekFirst() → ${v}`, 'peek'); setInfo(`🔍 <strong>peekFirst()</strong> → <strong>${v}</strong> (NOT removed). O(1)`, 'peek'); fullRender({ peekIndex: deque.head }); await sleep(1500); fullRender(); setAnimating(false); }
-    async function handlePeekLast() { if (deque.isEmpty) return; setAnimating(true); const li = (deque.tail - 1 + deque.capacity) & (deque.capacity - 1); const v = deque.peekLast(); log(`peekLast() → ${v}`, 'peek'); setInfo(`🔍 <strong>peekLast()</strong> → <strong>${v}</strong> (NOT removed). O(1)`, 'peek'); fullRender({ peekIndex: li }); await sleep(1500); fullRender(); setAnimating(false); }
+    async function handlePeekFirst() { if (deque.isEmpty) return; setAnimating(true); const v = deque.peekFirst(); log(`peekFirst() → ${displayVal(v)}`, 'peek'); setInfo(`🔍 <strong>peekFirst()</strong> → <strong>${displayVal(v)}</strong> (NOT removed). O(1)`, 'peek'); fullRender({ peekIndex: deque.head }); await sleep(1500); fullRender(); setAnimating(false); }
+    async function handlePeekLast() { if (deque.isEmpty) return; setAnimating(true); const li = (deque.tail - 1 + deque.capacity) & (deque.capacity - 1); const v = deque.peekLast(); log(`peekLast() → ${displayVal(v)}`, 'peek'); setInfo(`🔍 <strong>peekLast()</strong> → <strong>${displayVal(v)}</strong> (NOT removed). O(1)`, 'peek'); fullRender({ peekIndex: li }); await sleep(1500); fullRender(); setAnimating(false); }
 
     function handleClear() { deque.clear(); log('clear() — All elements removed', 'info'); setInfo('🧹 Deque cleared.', ''); fullRender(); }
 
@@ -684,19 +779,25 @@ class CircularDeque {
         deque = new CircularDeque(16);
         fullRender();
         setAnimating(true);
-        const vals = [10, 20, 30, 40, 50];
-        log(`Loading example: addLast(${vals.join(', ')}) then addFirst(5, 1)`, 'info');
+        const vals = getSampleValues();
+        const frontVals = getFrontVals();
+        log(`Loading example: addLast(${vals.map(v=>displayVal(v)).join(', ')}) then addFirst(${frontVals.map(v=>displayVal(v)).join(', ')})`, 'info');
         for (const v of vals) { const ops = deque.addLast(v); await animateOps(ops, 'add'); fullRender(); await sleep(150); }
-        const frontVals = [5, 1];
         for (const v of frontVals) { const ops = deque.addFirst(v); await animateOps(ops, 'add'); fullRender(); await sleep(150); }
-        setInfo(`✅ Example loaded: [${deque.toLogical().join(', ')}]. Try <strong>removeFirst()</strong> or <strong>removeLast()</strong>!`, 'add');
+        setInfo(`✅ Example loaded: [${deque.toLogical().map(v=>displayVal(v)).join(', ')}]. Try <strong>removeFirst()</strong> or <strong>removeLast()</strong>!`, 'add');
         fullRender();
         setAnimating(false);
     }
 
     /* ===== Event Listeners ===== */
-    decBtn.addEventListener('click', () => { const v = parseInt(valueInput.value) || 0; valueInput.value = v - 1; });
-    incBtn.addEventListener('click', () => { const v = parseInt(valueInput.value) || 0; valueInput.value = v + 1; });
+    decBtn.addEventListener('click', () => {
+        if(currentType==='Integer'){const v=parseInt(valueInput.value)||0;valueInput.value=v-1}
+        else if(currentType==='Double'){const v=parseFloat(valueInput.value)||0;valueInput.value=(v-0.1).toFixed(1)}
+    });
+    incBtn.addEventListener('click', () => {
+        if(currentType==='Integer'){const v=parseInt(valueInput.value)||0;valueInput.value=v+1}
+        else if(currentType==='Double'){const v=parseFloat(valueInput.value)||0;valueInput.value=(v+0.1).toFixed(1)}
+    });
     valueInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !animating) { if (currentMode === 'stack') handleAddFirst(); else handleAddLast(); } });
 
     addFirstBtn.addEventListener('click', handleAddFirst);
@@ -721,6 +822,7 @@ class CircularDeque {
     window.addEventListener('resize', () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => fullRender(), 150); });
 
     /* ===== Init ===== */
+    valueInput.placeholder = getPlaceholder();
     applyMode('deque');
     fullRender();
 })();

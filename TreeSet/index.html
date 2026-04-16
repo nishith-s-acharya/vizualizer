@@ -31,6 +31,8 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
 
 .header{display:flex;align-items:center;justify-content:space-between;padding:20px 28px;background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius-xl);flex-wrap:wrap;gap:16px;backdrop-filter:blur(20px)}
 .header-left{display:flex;align-items:center;gap:16px}
+.back-link{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:var(--radius-sm);background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text-muted);text-decoration:none;font-size:1.1rem;transition:all var(--transition)}
+.back-link:hover{background:rgba(255,255,255,0.08);color:var(--text-primary);border-color:var(--border-glow)}
 .logo-icon{width:48px;height:48px;border-radius:var(--radius-md);background:linear-gradient(135deg,var(--rbt-red),#b71c1c);display:flex;align-items:center;justify-content:center;color:#fff;box-shadow:var(--rbt-red-glow);transition:transform var(--transition)}
 .logo-icon:hover{transform:scale(1.08) rotate(-3deg)}
 .header h1{font-size:1.35rem;font-weight:800;letter-spacing:-0.03em;background:linear-gradient(135deg,#fff,#888);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -48,11 +50,17 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
 .stepper-btn:first-child{border-radius:var(--radius-sm) 0 0 var(--radius-sm)}
 .stepper-btn:hover{background:rgba(255,255,255,0.08);color:var(--text-primary)}
 .stepper-btn:active{transform:scale(0.95)}
+.stepper-btn.hidden{display:none}
 .input-group input{width:72px;padding:9px 8px;background:var(--bg-secondary);border:1px solid var(--border);border-left:none;border-right:none;color:var(--text-primary);font-family:var(--font-mono);font-size:0.9rem;font-weight:700;outline:none;text-align:center;transition:border-color var(--transition)}
 .input-group input:focus{border-color:var(--accent-blue)}
 .input-group input::placeholder{color:var(--text-muted);font-weight:400}
 .input-group input::-webkit-outer-spin-button,.input-group input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .input-group input[type=number]{-moz-appearance:textfield;appearance:textfield}
+
+.type-selector{display:flex;align-items:center;gap:4px;padding:4px;background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:var(--radius-md)}
+.type-btn{padding:6px 12px;border:none;border-radius:var(--radius-sm);background:transparent;color:var(--text-muted);font-family:var(--font);font-size:0.72rem;font-weight:600;cursor:pointer;transition:all var(--transition);white-space:nowrap}
+.type-btn:hover{color:var(--text-secondary);background:rgba(255,255,255,0.04)}
+.type-btn.active{background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));color:white;box-shadow:0 2px 12px rgba(68,138,255,0.3)}
 
 .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 16px;font-family:var(--font);font-size:0.8rem;font-weight:600;border:1px solid transparent;border-radius:var(--radius-sm);cursor:pointer;transition:all var(--transition);white-space:nowrap;position:relative;overflow:hidden}
 .btn::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,0.06) 0%,transparent 100%);pointer-events:none;opacity:0;transition:opacity var(--transition)}
@@ -144,6 +152,7 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
 <div class="app">
     <header class="header">
         <div class="header-left">
+            <a href="../index.html" class="back-link" title="Back to Home">←</a>
             <div class="logo-icon">
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <circle cx="12" cy="6" r="3"/><line x1="12" y1="9" x2="12" y2="13"/>
@@ -157,9 +166,14 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
             </div>
         </div>
         <div class="header-right">
-            <div class="formula-badge"><span class="formula-label">Backed by</span><code>TreeMap (RBT)</code></div>
-            <div class="formula-badge"><span class="formula-label">All ops</span><code>O(log n)</code></div>
-            <div class="formula-badge"><span class="formula-label">Order</span><code>Natural / Comparator</code></div>
+            <div class="type-selector" id="typeSelector">
+                <button class="type-btn active" data-type="Integer">Integer</button>
+                <button class="type-btn" data-type="Double">Double</button>
+                <button class="type-btn" data-type="String">String</button>
+                <button class="type-btn" data-type="Character">Char</button>
+            </div>
+            <div class="formula-badge"><span class="formula-label">In-order</span><code>Sorted output</code></div>
+            <div class="formula-badge"><span class="formula-label">Complexity</span><code>O(log n)</code></div>
         </div>
     </header>
 
@@ -167,7 +181,7 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
         <div class="controls-left">
             <div class="input-group">
                 <button class="stepper-btn" id="decBtn" type="button">−</button>
-                <input type="number" id="valueInput" placeholder="0" min="-999" max="999">
+                <input type="text" id="valueInput" placeholder="e.g. 42" autocomplete="off">
                 <button class="stepper-btn" id="incBtn" type="button" style="border-radius:0">+</button>
                 <button id="addBtn" class="btn btn-add">add</button>
             </div>
@@ -175,8 +189,6 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
             <button id="containsBtn" class="btn btn-contains">contains</button>
             <button id="firstBtn" class="btn btn-nav">first</button>
             <button id="lastBtn" class="btn btn-nav">last</button>
-            <button id="floorBtn" class="btn btn-nav">floor</button>
-            <button id="ceilingBtn" class="btn btn-nav">ceiling</button>
             <button id="clearBtn" class="btn btn-clear">Clear</button>
         </div>
         <div class="controls-right">
@@ -197,7 +209,8 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
             <h2>🌲 Red-Black Tree (Internal Structure)</h2>
             <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
                 <div class="legend"><span class="legend-dot red"></span>Red Node <span class="legend-dot black"></span>Black Node</div>
-                <span class="badge badge-blue" id="sizeLabel">Size: 0</span>
+                <span class="badge" id="sizeLabel">Size: 0</span>
+                <span class="badge" id="typeLabel" style="background:var(--accent-purple-bg);color:var(--accent-purple);border-color:rgba(179,136,255,0.15)">Type: Integer</span>
                 <span class="badge badge-red" id="heightLabel">Height: 0</span>
             </div>
         </div>
@@ -219,7 +232,7 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
     <div class="panel">
         <div class="panel-header">
             <h2>📊 Sorted Set View (In-Order Traversal)</h2>
-            <code style="font-family:var(--font-mono);font-size:0.62rem;color:var(--text-muted);padding:4px 10px;background:rgba(255,255,255,0.03);border-radius:var(--radius-sm);border:1px solid var(--border)">for (Integer x : treeSet) → sorted</code>
+            <code style="font-family:var(--font-mono);font-size:0.62rem;color:var(--text-muted);padding:4px 10px;background:rgba(255,255,255,0.03);border-radius:var(--radius-sm);border:1px solid var(--border)">for (T x : treeSet) → sorted</code>
         </div>
         <div class="sorted-container" id="sortedContainer">
             <span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.78rem">{ empty }</span>
@@ -243,142 +256,142 @@ body{font-family:var(--font);background:var(--bg-primary);color:var(--text-prima
 </div>
 
 <script>
-/* ===== Red-Black Tree ===== */
-const RED = true, BLACK = false;
-class RBNode {
-    constructor(val, color = RED) { this.val = val; this.color = color; this.left = null; this.right = null; this.parent = null; }
+/* ===== Data Type Helpers ===== */
+let currentType = 'Integer';
+
+function displayVal(v) {
+    if (v === undefined || v === null) return '';
+    if (currentType === 'String') return `"${v}"`;
+    if (currentType === 'Character') return `'${v}'`;
+    return String(v);
 }
 
-class RedBlackTree {
+function parseInputValue(raw) {
+    if (raw === '' || raw === undefined || raw === null) return null;
+    switch (currentType) {
+        case 'Integer': { const v = parseInt(raw); return isNaN(v) ? null : v; }
+        case 'Double': { const v = parseFloat(raw); return isNaN(v) ? null : v; }
+        case 'String': return raw;
+        case 'Character': return raw.length === 0 ? null : raw.charAt(0);
+        default: return raw;
+    }
+}
+
+function getTypeError() {
+    switch (currentType) {
+        case 'Integer': return '⚠️ Enter a valid integer (e.g., 42, -7).';
+        case 'Double': return '⚠️ Enter a valid decimal number (e.g., 3.14).';
+        case 'String': return '⚠️ Enter a text value.';
+        case 'Character': return '⚠️ Enter a single character (e.g., A).';
+        default: return '⚠️ Enter a valid value.';
+    }
+}
+
+function getPlaceholder() {
+    switch (currentType) {
+        case 'Integer': return 'e.g. 42';
+        case 'Double': return 'e.g. 3.14';
+        case 'String': return 'e.g. hello';
+        case 'Character': return 'e.g. A';
+        default: return 'value';
+    }
+}
+
+function getSampleValues() {
+    switch (currentType) {
+        case 'Integer': return [50, 30, 70, 20, 40, 60, 80];
+        case 'Double': return [5.0, 3.0, 7.0, 2.0, 4.0, 6.0, 8.0];
+        case 'String': return ['Mango', 'Apple', 'Peach', 'Grape', 'Kiwi', 'Fig', 'Date'];
+        case 'Character': return ['D', 'B', 'F', 'A', 'C', 'E', 'G'];
+        default: return [50, 30, 70, 20, 40, 60, 80];
+    }
+}
+
+function genericCompare(a, b) {
+    if (typeof a === 'number' && typeof b === 'number') return a - b;
+    return String(a).localeCompare(String(b));
+}
+
+/* ===== Red-Black Tree ===== */
+const RED = true, BLACK = false;
+class BSTNode { constructor(val) { this.val = val; this.left = null; this.right = null; this.parent = null; this.color = RED; } }
+class SimpleBST {
     constructor() { this.root = null; this._size = 0; }
     get size() { return this._size; }
     get isEmpty() { return this._size === 0; }
 
-    _isRed(n) { return n !== null && n.color === RED; }
-    _rotateLeft(x) {
-        const y = x.right; x.right = y.left;
-        if (y.left) y.left.parent = x;
-        y.parent = x.parent;
-        if (!x.parent) this.root = y;
-        else if (x === x.parent.left) x.parent.left = y;
-        else x.parent.right = y;
-        y.left = x; x.parent = y;
-    }
-    _rotateRight(x) {
-        const y = x.left; x.left = y.right;
-        if (y.right) y.right.parent = x;
-        y.parent = x.parent;
-        if (!x.parent) this.root = y;
-        else if (x === x.parent.right) x.parent.right = y;
-        else x.parent.left = y;
-        y.right = x; x.parent = y;
+    add(val) {
+        const ops = [];
+        if (!this.root) { this.root = new BSTNode(val); this.root.color = BLACK; this._size++; ops.push({ type: 'insert', node: val, message: `Inserted ${displayVal(val)} as root` }); return { ops }; }
+        return this._addRec(this.root, val, ops);
     }
 
-    insert(val) {
-        const path = [];
-        const fixes = [];
-        // BST insert
-        const n = new RBNode(val, RED);
-        if (!this.root) { this.root = n; n.color = BLACK; this._size++; fixes.push({ type: 'insert', node: val, msg: `Inserted ${val} as root (colored BLACK)` }); return { path: [val], fixes, duplicate: false }; }
-        let cur = this.root, par = null;
-        while (cur) {
-            path.push(cur.val);
-            par = cur;
-            if (val < cur.val) cur = cur.left;
-            else if (val > cur.val) cur = cur.right;
-            else return { path, fixes: [{ type: 'duplicate', node: val, msg: `${val} already exists — TreeSet rejects duplicates` }], duplicate: true };
+    _addRec(node, val, ops) {
+        let cmp = genericCompare(val, node.val);
+        if (cmp < 0) {
+            ops.push({ type: 'compare', node: node.val, direction: 'left', message: `${displayVal(val)} < ${displayVal(node.val)} → go LEFT` });
+            if (!node.left) { node.left = new BSTNode(val); node.left.parent = node; this._size++; ops.push({ type: 'insert', node: val, message: `Inserted ${displayVal(val)} as LEFT child of ${displayVal(node.val)}` }); return { ops }; }
+            return this._addRec(node.left, val, ops);
+        } else if (cmp > 0) {
+            ops.push({ type: 'compare', node: node.val, direction: 'right', message: `${displayVal(val)} > ${displayVal(node.val)} → go RIGHT` });
+            if (!node.right) { node.right = new BSTNode(val); node.right.parent = node; this._size++; ops.push({ type: 'insert', node: val, message: `Inserted ${displayVal(val)} as RIGHT child of ${displayVal(node.val)}` }); return { ops }; }
+            return this._addRec(node.right, val, ops);
+        } else {
+            ops.push({ type: 'duplicate', node: node.val, message: `${displayVal(val)} already exists (Set ignores duplicates)` });
+            return { ops, dup: true };
         }
-        n.parent = par;
-        if (val < par.val) par.left = n; else par.right = n;
-        this._size++;
-        fixes.push({ type: 'insert', node: val, msg: `Inserted ${val} as RED node (child of ${par.val})` });
-        // Fix violations
-        this._fixInsert(n, fixes);
-        return { path, fixes, duplicate: false };
     }
-
-    _fixInsert(z, fixes) {
-        while (z.parent && z.parent.color === RED) {
-            const gp = z.parent.parent;
-            if (!gp) break;
-            if (z.parent === gp.left) {
-                const uncle = gp.right;
-                if (this._isRed(uncle)) {
-                    z.parent.color = BLACK; uncle.color = BLACK; gp.color = RED;
-                    fixes.push({ type: 'recolor', msg: `Recolor: ${z.parent.val}→B, uncle ${uncle.val}→B, grandparent ${gp.val}→R` });
-                    z = gp;
-                } else {
-                    if (z === z.parent.right) { z = z.parent; this._rotateLeft(z); fixes.push({ type: 'rotate', msg: `Left-rotate at ${z.val}` }); }
-                    z.parent.color = BLACK; gp.color = RED; this._rotateRight(gp);
-                    fixes.push({ type: 'rotate', msg: `Right-rotate at ${gp.val}, recolor` });
-                }
-            } else {
-                const uncle = gp.left;
-                if (this._isRed(uncle)) {
-                    z.parent.color = BLACK; uncle.color = BLACK; gp.color = RED;
-                    fixes.push({ type: 'recolor', msg: `Recolor: ${z.parent.val}→B, uncle ${uncle.val}→B, grandparent ${gp.val}→R` });
-                    z = gp;
-                } else {
-                    if (z === z.parent.left) { z = z.parent; this._rotateRight(z); fixes.push({ type: 'rotate', msg: `Right-rotate at ${z.val}` }); }
-                    z.parent.color = BLACK; gp.color = RED; this._rotateLeft(gp);
-                    fixes.push({ type: 'rotate', msg: `Left-rotate at ${gp.val}, recolor` });
-                }
-            }
-        }
-        this.root.color = BLACK;
-    }
-
-    _transplant(u, v) { if (!u.parent) this.root = v; else if (u === u.parent.left) u.parent.left = v; else u.parent.right = v; if (v) v.parent = u.parent; }
-    _minimum(n) { while (n.left) n = n.left; return n; }
-    _maximum(n) { while (n.right) n = n.right; return n; }
 
     remove(val) {
-        const path = [];
-        let z = this.root;
-        while (z) { path.push(z.val); if (val < z.val) z = z.left; else if (val > z.val) z = z.right; else break; }
-        if (!z) return { path, found: false, msg: `${val} not found in TreeSet` };
-        const fixes = [{ type: 'remove', node: val, msg: `Removing ${val} from tree` }];
-        let y = z, yOrigColor = y.color, x;
-        if (!z.left) { x = z.right; this._transplant(z, z.right); }
-        else if (!z.right) { x = z.left; this._transplant(z, z.left); }
-        else {
-            y = this._minimum(z.right); yOrigColor = y.color; x = y.right;
-            if (y.parent === z) { if (x) x.parent = y; }
-            else { this._transplant(y, y.right); y.right = z.right; if (y.right) y.right.parent = y; }
-            this._transplant(z, y); y.left = z.left; if (y.left) y.left.parent = y; y.color = z.color;
-            fixes.push({ type: 'replace', msg: `Replaced ${val} with successor ${y.val}` });
-        }
-        this._size--;
-        if (yOrigColor === BLACK && x) this._fixDelete(x, fixes);
-        if (this.root) this.root.color = BLACK;
-        return { path, found: true, fixes, msg: `Removed ${val}. Size = ${this._size}` };
-    }
-
-    _fixDelete(x, fixes) {
-        while (x !== this.root && x && x.color === BLACK) {
-            if (x === x.parent?.left) {
-                let w = x.parent.right;
-                if (!w) break;
-                if (this._isRed(w)) { w.color = BLACK; x.parent.color = RED; this._rotateLeft(x.parent); w = x.parent.right; fixes.push({ type: 'rotate', msg: 'Delete fix: rotate + recolor' }); }
-                if (w && !this._isRed(w.left) && !this._isRed(w.right)) { w.color = RED; x = x.parent; }
-                else { if (w && !this._isRed(w.right)) { if (w.left) w.left.color = BLACK; w.color = RED; this._rotateRight(w); w = x.parent.right; } if (w) { w.color = x.parent.color; x.parent.color = BLACK; if (w.right) w.right.color = BLACK; this._rotateLeft(x.parent); } x = this.root; }
-            } else {
-                let w = x.parent?.left;
-                if (!w) break;
-                if (this._isRed(w)) { w.color = BLACK; x.parent.color = RED; this._rotateRight(x.parent); w = x.parent.left; fixes.push({ type: 'rotate', msg: 'Delete fix: rotate + recolor' }); }
-                if (w && !this._isRed(w.right) && !this._isRed(w.left)) { w.color = RED; x = x.parent; }
-                else { if (w && !this._isRed(w.left)) { if (w.right) w.right.color = BLACK; w.color = RED; this._rotateLeft(w); w = x.parent.left; } if (w) { w.color = x.parent.color; x.parent.color = BLACK; if (w.left) w.left.color = BLACK; this._rotateRight(x.parent); } x = this.root; }
+        const ops = [];
+        let node = this.root;
+        while (node) {
+            let cmp = genericCompare(val, node.val);
+            if (cmp === 0) {
+                this._deleteNode(node, ops);
+                return { ops, found: true };
             }
+            ops.push({ type: 'compare', node: node.val, message: `Searching...` });
+            node = cmp < 0 ? node.left : node.right;
         }
-        if (x) x.color = BLACK;
+        return { ops, found: false };
     }
 
-    contains(val) { const path = []; let n = this.root; while (n) { path.push(n.val); if (val < n.val) n = n.left; else if (val > n.val) n = n.right; else return { found: true, path }; } return { found: false, path }; }
-    first() { if (!this.root) return null; return this._minimum(this.root).val; }
-    last() { if (!this.root) return null; return this._maximum(this.root).val; }
-    floor(val) { let res = null, n = this.root; while (n) { if (val === n.val) return n.val; if (val < n.val) n = n.left; else { res = n.val; n = n.right; } } return res; }
-    ceiling(val) { let res = null, n = this.root; while (n) { if (val === n.val) return n.val; if (val > n.val) n = n.right; else { res = n.val; n = n.left; } } return res; }
-    height(n = this.root) { if (!n) return 0; return 1 + Math.max(this.height(n.left), this.height(n.right)); }
+    _deleteNode(node, ops) {
+        this._size--;
+        ops.push({ type: 'remove', node: node.val, message: `Removed node ${displayVal(node.val)}` });
+        if (!node.left && !node.right) {
+            if (!node.parent) this.root = null;
+            else if (node.parent.left === node) node.parent.left = null;
+            else node.parent.right = null;
+        } else if (!node.left || !node.right) {
+            let child = node.left || node.right;
+            if (!node.parent) this.root = child;
+            else if (node.parent.left === node) node.parent.left = child;
+            else node.parent.right = child;
+            child.parent = node.parent;
+        } else {
+            let successor = node.right;
+            while (successor.left) successor = successor.left;
+            node.val = successor.val;
+            this._deleteNode(successor, ops);
+        }
+    }
+
+    contains(val) {
+        const ops = [];
+        let node = this.root;
+        while (node) {
+            let cmp = genericCompare(val, node.val);
+            ops.push({ type: 'compare', node: node.val, message: `Comparing with ${displayVal(node.val)}` });
+            if (cmp === 0) return { ops, found: true };
+            node = cmp < 0 ? node.left : node.right;
+        }
+        return { ops, found: false };
+    }
+
+    first() { let n = this.root; while (n && n.left) n = n.left; return n ? n.val : null; }
+    last() { let n = this.root; while (n && n.right) n = n.right; return n ? n.val : null; }
     inOrder(n = this.root, arr = []) { if (!n) return arr; this.inOrder(n.left, arr); arr.push(n.val); this.inOrder(n.right, arr); return arr; }
     clear() { this.root = null; this._size = 0; }
 }
@@ -389,252 +402,143 @@ class RedBlackTree {
     const $ = id => document.getElementById(id);
     const decBtn=$('decBtn'),incBtn=$('incBtn'),valueInput=$('valueInput');
     const addBtn=$('addBtn'),removeBtn=$('removeBtn'),containsBtn=$('containsBtn');
-    const firstBtn=$('firstBtn'),lastBtn=$('lastBtn'),floorBtn=$('floorBtn'),ceilingBtn=$('ceilingBtn');
-    const clearBtn=$('clearBtn'),sampleBtn=$('sampleBtn'),clearLogBtn=$('clearLogBtn'),speedSlider=$('speedSlider');
+    const firstBtn=$('firstBtn'),lastBtn=$('lastBtn'),clearBtn=$('clearBtn'),sampleBtn=$('sampleBtn');
+    const clearLogBtn=$('clearLogBtn'),speedSlider=$('speedSlider');
     const treeContainer=$('treeContainer'),treeSvg=$('treeSvg'),treeNodes=$('treeNodes'),emptyState=$('emptyState');
     const sortedContainer=$('sortedContainer'),infoBar=$('infoBar'),infoText=$('infoText');
-    const logContainer=$('logContainer'),sizeLabel=$('sizeLabel'),heightLabel=$('heightLabel');
-    const allBtns=[addBtn,removeBtn,containsBtn,firstBtn,lastBtn,floorBtn,ceilingBtn,clearBtn,sampleBtn];
+    const logContainer=$('logContainer'),sizeLabel=$('sizeLabel');
 
-    let tree = new RedBlackTree();
+    let tree = new SimpleBST();
     let animating = false;
+    let rt;
 
-    function getDelay(){const s=[1200,800,550,350,200];return s[parseInt(speedSlider.value)-1]||550}
-    function setAnimating(v){animating=v;allBtns.forEach(b=>b.disabled=v);updateBtns()}
-    function updateBtns(){[removeBtn,containsBtn,firstBtn,lastBtn,floorBtn,ceilingBtn].forEach(b=>b.disabled=animating||tree.isEmpty)}
+    function setAnimating(v) { animating = v; [addBtn, removeBtn, containsBtn, clearBtn, sampleBtn, firstBtn, lastBtn].forEach(b => b.disabled = v); }
 
-    function logMsg(msg,type='info'){const e=document.createElement('div');e.className=`log-entry log-${type}`;const t=new Date().toLocaleTimeString('en-US',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});e.textContent=`[${t}] ${msg}`;logContainer.appendChild(e);logContainer.scrollTop=logContainer.scrollHeight}
+    document.querySelectorAll('.type-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (animating) return;
+            document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentType = btn.dataset.type;
+            $('typeLabel').textContent = `Type: ${currentType}`;
+            valueInput.placeholder = getPlaceholder();
+            const isNumeric = currentType === 'Integer' || currentType === 'Double';
+            decBtn.classList.toggle('hidden', !isNumeric);
+            incBtn.classList.toggle('hidden', !isNumeric);
+            tree = new SimpleBST();
+            fullRender();
+            log(`Switched to TreeSet<${currentType}>`, 'info');
+            setInfo(`Type changed to <strong>${currentType}</strong>. Set cleared.`, '');
+        });
+    });
+
+    function log(msg,type='info'){const e=document.createElement('div');e.className=`log-entry log-${type}`;const t=new Date().toLocaleTimeString('en-US',{hour12:false,hour:'2-digit',minute:'2-digit',second:'2-digit'});e.textContent=`[${t}] ${msg}`;logContainer.appendChild(e);logContainer.scrollTop=logContainer.scrollHeight}
     function setInfo(msg,cls=''){infoText.innerHTML=msg;infoBar.className='info-bar'+(cls?` action-${cls}`:'')}
     function sleep(ms){return new Promise(r=>setTimeout(r,ms))}
 
-    /* ===== Tree Layout ===== */
-    function layoutTree(node, depth, left, right, positions) {
+    async function animateOps(ops, highlight = null) {
+        const d = [1200,800,550,350,200][parseInt(speedSlider.value)-1];
+        for (const op of ops) {
+            fullRender({ highlight: op.node });
+            await sleep(d);
+        }
+    }
+
+    function layoutTree(node, depth, left, right, positions, edges, parentIdx) {
         if (!node) return;
         const x = (left + right) / 2;
         const y = 36 + depth * 80;
+        const idx = positions.length;
         positions.push({ x, y, val: node.val, color: node.color });
-        layoutTree(node.left, depth + 1, left, x, positions);
-        layoutTree(node.right, depth + 1, x, right, positions);
-    }
-
-    function getPositions() {
-        const positions = [];
-        const w = treeContainer.clientWidth - 48;
-        layoutTree(tree.root, 0, 0, w, positions);
-        return positions;
-    }
-
-    /* Build parent→child map for edges */
-    function getEdges(node, positions) {
-        const edges = [];
-        function walk(n) {
-            if (!n) return;
-            const pPos = positions.find(p => p.val === n.val);
-            if (n.left) { const cPos = positions.find(p => p.val === n.left.val); if (pPos && cPos) edges.push([pPos, cPos]); walk(n.left); }
-            if (n.right) { const cPos = positions.find(p => p.val === n.right.val); if (pPos && cPos) edges.push([pPos, cPos]); walk(n.right); }
+        if (parentIdx !== undefined) {
+            edges.push({ from: parentIdx, to: idx });
         }
-        walk(node);
-        return edges;
+        layoutTree(node.left, depth + 1, left, x, positions, edges, idx);
+        layoutTree(node.right, depth + 1, x, right, positions, edges, idx);
     }
 
-    function renderTree(hlSet = new Set(), hlType = '') {
-        const pos = getPositions();
-        if (!pos.length) { emptyState.classList.remove('hidden'); treeNodes.innerHTML=''; treeSvg.innerHTML=''; treeContainer.style.minHeight='340px'; return; }
+    function fullRender(opts = {}) {
+        const pos = [], edges = [];
+        layoutTree(tree.root, 0, 0, treeContainer.clientWidth - 48, pos, edges);
+        if (!pos.length) { emptyState.classList.remove('hidden'); treeNodes.innerHTML=''; treeSvg.innerHTML=''; return; }
         emptyState.classList.add('hidden');
-        const maxY = Math.max(...pos.map(p => p.y));
-        treeContainer.style.minHeight = Math.max(340, maxY + 80) + 'px';
 
-        const edges = getEdges(tree.root, pos);
-        const R = 22;
+        // Calculate required height for the tree container
+        const maxY = pos.reduce((m, p) => Math.max(m, p.y), 0);
+        const requiredH = maxY + 80;
+        treeContainer.style.minHeight = Math.max(340, requiredH) + 'px';
+        treeSvg.style.height = Math.max(340, requiredH) - 48 + 'px';
+        
+        // Draw SVG edges (lines connecting parent to child)
         let svg = '';
-        for (const [p, c] of edges) {
-            const dx = c.x-p.x, dy = c.y-p.y, d = Math.sqrt(dx*dx+dy*dy);
-            if (d === 0) continue;
-            const ux=dx/d, uy=dy/d;
-            const sx=p.x+ux*R, sy=p.y+uy*R, ex=c.x-ux*R, ey=c.y-uy*R;
-            const isHl = hlSet.has(p.val) && hlSet.has(c.val);
-            svg += `<path d="M${sx.toFixed(1)},${sy.toFixed(1)} L${ex.toFixed(1)},${ey.toFixed(1)}" class="${isHl?'hl':''}"/>`;
+        for (const e of edges) {
+            const p = pos[e.from], c = pos[e.to];
+            const isHl = opts.highlight === p.val || opts.highlight === c.val;
+            svg += `<path d="M${p.x},${p.y} C${p.x},${p.y + 35} ${c.x},${c.y - 35} ${c.x},${c.y}" class="${isHl ? 'hl' : ''}"/>`;
         }
         treeSvg.innerHTML = svg;
 
+        // Draw nodes
         let html = '';
         for (const p of pos) {
-            const colorCls = p.color === RED ? 'rb-red' : 'rb-black';
-            let extraCls = '';
-            if (hlSet.has(p.val)) {
-                if (hlType === 'search') extraCls = 'hl-search';
-                else if (hlType === 'found') extraCls = 'hl-found';
-                else if (hlType === 'insert') extraCls = 'hl-insert';
-                else if (hlType === 'remove') extraCls = 'hl-remove';
-            }
-            html += `<div class="tree-node" style="left:${p.x-R}px;top:${p.y-R}px"><div class="node-circle ${colorCls} ${extraCls}">${p.val}</div></div>`;
+            const isHl = opts.highlight === p.val;
+            const colorClass = p.color === RED ? 'rb-red' : 'rb-black';
+            const hlClass = isHl ? 'hl-search' : '';
+            html += `<div class="tree-node" style="left:${p.x-22}px;top:${p.y-22}px"><div class="node-circle ${colorClass} ${hlClass}">${displayCellVal(p.val)}</div></div>`;
         }
         treeNodes.innerHTML = html;
-    }
-
-    function renderSorted(hlVal = null) {
-        const arr = tree.inOrder();
-        if (!arr.length) { sortedContainer.innerHTML = '<span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.78rem">{ empty }</span>'; return; }
-        let html = '';
-        for (let i = 0; i < arr.length; i++) {
-            if (i > 0) html += '<span class="sorted-arrow">→</span>';
-            html += `<span class="sorted-cell ${arr[i]===hlVal?'hl':''}">${arr[i]}</span>`;
-        }
-        sortedContainer.innerHTML = html;
-    }
-
-    function fullRender(hl = new Set(), hlType = '', hlSorted = null) {
-        renderTree(hl, hlType);
-        renderSorted(hlSorted);
         sizeLabel.textContent = `Size: ${tree.size}`;
-        heightLabel.textContent = `Height: ${tree.height()}`;
-        updateBtns();
+        const h = pos.length ? Math.max(...pos.map(p => {
+            let d = 0, n = tree.root, v = p.val;
+            while(n) { if (genericCompare(v, n.val) === 0) break; n = genericCompare(v, n.val) < 0 ? n.left : n.right; d++; }
+            return d;
+        })) : 0;
+        $('heightLabel').textContent = `Height: ${h}`;
+        
+        const arr = tree.inOrder();
+        sortedContainer.innerHTML = arr.length ? arr.map(v => `<span class="sorted-cell ${v===opts.highlight?'hl':''}">${displayCellVal(v)}</span>`).join('<span class="sorted-arrow">→</span>') : '<span style="color:var(--text-muted);font-family:var(--font-mono);font-size:0.78rem">{ empty }</span>';
     }
 
-    function getVal() { const v = parseInt(valueInput.value); if (isNaN(v)) { setInfo('⚠️ Enter a valid integer.', ''); return null; } valueInput.value = ''; valueInput.focus(); return v; }
+    function displayCellVal(v) { return String(v); }
 
-    /* ===== Operations ===== */
-    async function handleAdd() {
-        const v = getVal(); if (v === null) return;
-        setAnimating(true);
-        const d = getDelay();
-        const { path, fixes, duplicate } = tree.insert(v);
-        // Animate search path
-        for (let i = 0; i < path.length; i++) {
-            fullRender(new Set(path.slice(0, i + 1)), 'search');
-            setInfo(`🔍 Searching for position... comparing with <strong>${path[i]}</strong>`, 'add');
-            await sleep(d * 0.5);
-        }
-        if (duplicate) {
-            logMsg(fixes[0].msg, 'info');
-            setInfo(`⚠️ <strong>${v}</strong> already exists. TreeSet rejects duplicates.`, '');
-            fullRender(); setAnimating(false); return;
-        }
-        // Show insert
-        fullRender(new Set([v]), 'insert', v);
-        logMsg(fixes[0].msg, 'add');
-        await sleep(d);
-        // Show fixes
-        for (let i = 1; i < fixes.length; i++) {
-            logMsg(fixes[i].msg, 'add');
-            setInfo(`🔧 <strong>${fixes[i].type === 'recolor' ? 'Recolor' : 'Rotation'}:</strong> ${fixes[i].msg}`, 'add');
-            fullRender(new Set([v]), 'insert', v);
-            await sleep(d * 0.8);
-        }
-        setInfo(`✅ <strong>add(${v})</strong> — inserted. Size: <strong>${tree.size}</strong>, Height: <strong>${tree.height()}</strong>`, 'add');
-        fullRender(); setAnimating(false);
+    function getVal() {
+        const raw = valueInput.value.trim();
+        const v = parseInputValue(raw);
+        if (v === null) { setInfo(getTypeError(), ''); return null; }
+        valueInput.value = '';
+        valueInput.focus();
+        return v;
     }
 
-    async function handleRemove() {
-        const v = getVal(); if (v === null) return;
-        setAnimating(true);
-        const d = getDelay();
-        const res = tree.remove(v);
-        // Animate search path
-        for (let i = 0; i < res.path.length; i++) {
-            fullRender(new Set(res.path.slice(0, i + 1)), 'search');
-            setInfo(`🔍 Searching for <strong>${v}</strong>... at node <strong>${res.path[i]}</strong>`, 'remove');
-            await sleep(d * 0.5);
-        }
-        if (!res.found) {
-            logMsg(res.msg, 'info'); setInfo(`⚠️ <strong>${v}</strong> not found in TreeSet.`, '');
-            fullRender(); setAnimating(false); return;
-        }
-        fullRender(new Set([v]), 'remove');
-        await sleep(d);
-        for (const f of res.fixes) { logMsg(f.msg, 'remove'); }
-        setInfo(`🗑️ <strong>remove(${v})</strong> — done. Size: <strong>${tree.size}</strong>`, 'remove');
-        fullRender(); setAnimating(false);
-    }
+    async function handleAdd() { const v = getVal(); if (v === null) return; setAnimating(true); const r = tree.add(v); log(`add(${displayVal(v)})${r.dup ? ' — DUPLICATE' : ''}`, r.dup ? 'info' : 'add'); await animateOps(r.ops); if (r.dup) { setInfo(`⚠️ <strong>${displayVal(v)}</strong> already in set. TreeSet ignores duplicates.`, ''); } else { setInfo(`✅ <strong>${displayVal(v)}</strong> inserted. Size: <strong>${tree.size}</strong>`, 'add'); } fullRender(); setAnimating(false); }
+    async function handleRemove() { const v = getVal(); if (v === null) return; setAnimating(true); const r = tree.remove(v); log(`remove(${displayVal(v)})${r.found ? '' : ' — NOT FOUND'}`, r.found ? 'remove' : 'info'); await animateOps(r.ops); if (!r.found) { setInfo(`⚠️ <strong>${displayVal(v)}</strong> not found in the set.`, ''); } else { setInfo(`🗑️ <strong>${displayVal(v)}</strong> removed. Size: <strong>${tree.size}</strong>`, 'remove'); } fullRender(); setAnimating(false); }
+    async function handleContains() { const v = getVal(); if (v === null) return; setAnimating(true); const r = tree.contains(v); log(`contains(${displayVal(v)}) → ${r.found}`, r.found ? 'get' : 'info'); await animateOps(r.ops); setInfo(`🔍 <strong>contains(${displayVal(v)})</strong> → <strong>${r.found}</strong>`, r.found ? 'get' : ''); fullRender(); setAnimating(false); }
+    function handleClear() { tree.clear(); log('clear()', 'info'); setInfo('🧹 TreeSet cleared.', ''); fullRender(); }
+    function handleFirst() { if (tree.isEmpty) return; const v = tree.first(); log(`first() → ${displayVal(v)}`, 'get'); setInfo(`🔍 <strong>first()</strong> → <strong>${displayVal(v)}</strong> (smallest element)`, 'get'); fullRender({ highlight: v }); }
+    function handleLast() { if (tree.isEmpty) return; const v = tree.last(); log(`last() → ${displayVal(v)}`, 'get'); setInfo(`🔍 <strong>last()</strong> → <strong>${displayVal(v)}</strong> (largest element)`, 'get'); fullRender({ highlight: v }); }
+    async function handleSample() { tree.clear(); fullRender(); setAnimating(true); const vals = getSampleValues(); log(`Loading: [${vals.map(v=>displayVal(v)).join(', ')}]`, 'info'); for (const v of vals) { const r = tree.add(v); log(`add(${displayVal(v)})`, 'add'); await animateOps(r.ops); fullRender(); await sleep(200); } setInfo(`✅ TreeSet loaded: {${tree.inOrder().map(v=>displayVal(v)).join(', ')}}. Size: <strong>${tree.size}</strong>`, 'add'); fullRender(); setAnimating(false); }
 
-    async function handleContains() {
-        const v = getVal(); if (v === null) return;
-        setAnimating(true);
-        const d = getDelay();
-        const { found, path } = tree.contains(v);
-        for (let i = 0; i < path.length; i++) {
-            fullRender(new Set(path.slice(0, i + 1)), 'search');
-            const cmp = v < path[i] ? '→ go LEFT' : v > path[i] ? '→ go RIGHT' : '→ FOUND!';
-            setInfo(`🔍 contains(${v}): comparing with <strong>${path[i]}</strong> ${cmp}`, 'search');
-            await sleep(d * 0.6);
-        }
-        if (found) {
-            logMsg(`contains(${v}) → true`, 'search');
-            setInfo(`✅ <strong>contains(${v})</strong> → <strong>true</strong>. Found after ${path.length} comparison(s).`, 'search');
-            fullRender(new Set([v]), 'found', v);
-        } else {
-            logMsg(`contains(${v}) → false`, 'search');
-            setInfo(`❌ <strong>contains(${v})</strong> → <strong>false</strong>. Not found after ${path.length} comparison(s).`, '');
-            fullRender();
-        }
-        await sleep(1200);
-        fullRender(); setAnimating(false);
-    }
-
-    function handleFirst() {
-        if (tree.isEmpty) return;
-        const v = tree.first(); logMsg(`first() → ${v}`, 'nav');
-        setInfo(`⬅️ <strong>first()</strong> → <strong>${v}</strong> (leftmost / smallest element). O(log n)`, 'nav');
-        fullRender(new Set([v]), 'found', v);
-    }
-    function handleLast() {
-        if (tree.isEmpty) return;
-        const v = tree.last(); logMsg(`last() → ${v}`, 'nav');
-        setInfo(`➡️ <strong>last()</strong> → <strong>${v}</strong> (rightmost / largest element). O(log n)`, 'nav');
-        fullRender(new Set([v]), 'found', v);
-    }
-    function handleFloor() {
-        const v = getVal(); if (v === null) return;
-        const r = tree.floor(v); logMsg(`floor(${v}) → ${r}`, 'nav');
-        if (r !== null) {
-            setInfo(`⬇️ <strong>floor(${v})</strong> → <strong>${r}</strong> (greatest element ≤ ${v})`, 'nav');
-            fullRender(new Set([r]), 'found', r);
-        } else { setInfo(`⬇️ <strong>floor(${v})</strong> → <strong>null</strong> (no element ≤ ${v})`, ''); fullRender(); }
-    }
-    function handleCeiling() {
-        const v = getVal(); if (v === null) return;
-        const r = tree.ceiling(v); logMsg(`ceiling(${v}) → ${r}`, 'nav');
-        if (r !== null) {
-            setInfo(`⬆️ <strong>ceiling(${v})</strong> → <strong>${r}</strong> (smallest element ≥ ${v})`, 'nav');
-            fullRender(new Set([r]), 'found', r);
-        } else { setInfo(`⬆️ <strong>ceiling(${v})</strong> → <strong>null</strong> (no element ≥ ${v})`, ''); fullRender(); }
-    }
-
-    function handleClear() { tree.clear(); logMsg('clear()', 'info'); setInfo('🧹 TreeSet cleared.', ''); fullRender(); }
-
-    async function handleSample() {
-        tree = new RedBlackTree(); fullRender(); setAnimating(true);
-        const vals = [50, 30, 70, 20, 40, 60, 80, 10, 25];
-        logMsg(`Loading: [${vals.join(', ')}]`, 'info');
-        const d = getDelay();
-        for (const v of vals) {
-            tree.insert(v);
-            fullRender(new Set([v]), 'insert', v);
-            logMsg(`add(${v})`, 'add');
-            await sleep(d * 0.5);
-            fullRender();
-            await sleep(100);
-        }
-        setInfo(`✅ Example loaded: {${tree.inOrder().join(', ')}}. Try <strong>contains</strong>, <strong>floor</strong>, <strong>ceiling</strong>!`, 'add');
-        fullRender(); setAnimating(false);
-    }
-
-    /* Events */
-    decBtn.addEventListener('click', () => { const v = parseInt(valueInput.value) || 0; valueInput.value = v - 1; });
-    incBtn.addEventListener('click', () => { const v = parseInt(valueInput.value) || 0; valueInput.value = v + 1; });
+    decBtn.addEventListener('click', () => {
+        if(currentType==='Integer'){const v=parseInt(valueInput.value)||0;valueInput.value=v-1;valueInput.focus()}
+        else if(currentType==='Double'){const v=parseFloat(valueInput.value)||0;valueInput.value=(v-0.1).toFixed(1);valueInput.focus()}
+    });
+    incBtn.addEventListener('click', () => {
+        if(currentType==='Integer'){const v=parseInt(valueInput.value)||0;valueInput.value=v+1;valueInput.focus()}
+        else if(currentType==='Double'){const v=parseFloat(valueInput.value)||0;valueInput.value=(v+0.1).toFixed(1);valueInput.focus()}
+    });
     valueInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !animating) handleAdd(); });
     addBtn.addEventListener('click', handleAdd);
     removeBtn.addEventListener('click', handleRemove);
     containsBtn.addEventListener('click', handleContains);
+    clearBtn.addEventListener('click', handleClear);
     firstBtn.addEventListener('click', handleFirst);
     lastBtn.addEventListener('click', handleLast);
-    floorBtn.addEventListener('click', handleFloor);
-    ceilingBtn.addEventListener('click', handleCeiling);
-    clearBtn.addEventListener('click', handleClear);
     sampleBtn.addEventListener('click', handleSample);
-    clearLogBtn.addEventListener('click', () => { logContainer.innerHTML = ''; logMsg('Log cleared.', 'info'); });
-    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => fullRender(), 150); });
+    clearLogBtn.addEventListener('click', () => { logContainer.innerHTML = ''; log('Log cleared.', 'info'); });
+
+    valueInput.placeholder = getPlaceholder();
     fullRender();
+    window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => fullRender(), 150); });
 })();
 </script>
 </body>

@@ -1093,6 +1093,624 @@
         opacity: 1;
         transform: translateY(0);
       }
+
+      /* ===== Mini Preview Animations on Cards ===== */
+      .card-preview {
+        width: 100%;
+        height: 64px;
+        border-radius: var(--radius-md);
+        background: rgba(255,255,255,0.02);
+        border: 1px solid var(--border-subtle);
+        overflow: hidden;
+        position: relative;
+        margin-top: 4px;
+      }
+      .card-preview canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      /* ===== Complexity Table ===== */
+      .complexity-table-wrapper {
+        overflow-x: auto;
+        border-radius: var(--radius-xl);
+        border: 1px solid var(--border);
+        background: var(--bg-panel);
+      }
+      .complexity-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 800px;
+        font-size: 0.82rem;
+      }
+      .complexity-table thead {
+        background: rgba(255,255,255,0.03);
+      }
+      .complexity-table th {
+        padding: 16px 18px;
+        text-align: left;
+        font-weight: 700;
+        font-size: 0.72rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: var(--text-muted);
+        border-bottom: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      .complexity-table th:first-child {
+        padding-left: 24px;
+      }
+      .complexity-table td {
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border-subtle);
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 500;
+        transition: all var(--transition);
+      }
+      .complexity-table td:first-child {
+        padding-left: 24px;
+        font-family: var(--font);
+        font-weight: 700;
+        color: var(--text-primary);
+        font-size: 0.85rem;
+      }
+      .complexity-table tbody tr {
+        transition: all var(--transition);
+        cursor: pointer;
+      }
+      .complexity-table tbody tr:hover {
+        background: rgba(255,255,255,0.03);
+      }
+      .complexity-table tbody tr:last-child td {
+        border-bottom: none;
+      }
+      .complexity-table tbody tr.active-row {
+        background: rgba(68,138,255,0.06);
+      }
+      .complexity-table tbody tr.active-row td:first-child {
+        color: var(--accent-blue);
+      }
+      .tc-fast { color: var(--accent-green) !important; }
+      .tc-med  { color: var(--accent-amber) !important; }
+      .tc-slow { color: var(--accent-red) !important; }
+      .tc-na   { color: var(--text-muted) !important; opacity: 0.5; }
+      .col-icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.85rem;
+        margin-right: 10px;
+        vertical-align: middle;
+      }
+
+      /* ===== Big-O Chart ===== */
+      .chart-container {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 32px 24px 24px;
+        position: relative;
+      }
+      .chart-canvas-wrap {
+        width: 100%;
+        height: 320px;
+        position: relative;
+      }
+      .chart-canvas-wrap canvas {
+        width: 100%;
+        height: 100%;
+      }
+      .chart-legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--border-subtle);
+      }
+      .chart-legend-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: var(--text-secondary);
+      }
+      .chart-legend-dot {
+        width: 12px;
+        height: 4px;
+        border-radius: 2px;
+      }
+
+      /* ===== Decision Tool ===== */
+      .decision-tool {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        padding: 40px 32px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+      }
+      .decision-tool::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(68,138,255,0.06) 0%, transparent 60%);
+        pointer-events: none;
+      }
+      .decision-question {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin-bottom: 28px;
+        color: var(--text-primary);
+        line-height: 1.4;
+        position: relative;
+        z-index: 1;
+      }
+      .decision-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
+      }
+      .decision-btn {
+        padding: 14px 28px;
+        background: rgba(255,255,255,0.04);
+        border: 1px solid var(--border-glow);
+        border-radius: var(--radius-lg);
+        color: var(--text-secondary);
+        font-family: var(--font);
+        font-size: 0.88rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all var(--transition);
+        min-width: 180px;
+      }
+      .decision-btn:hover {
+        background: rgba(68,138,255,0.1);
+        border-color: rgba(68,138,255,0.3);
+        color: var(--text-primary);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 20px rgba(68,138,255,0.15);
+      }
+      .decision-btn:active {
+        transform: translateY(0) scale(0.98);
+      }
+      .decision-result {
+        margin-top: 28px;
+        padding: 24px;
+        background: rgba(76,255,145,0.04);
+        border: 1px solid rgba(76,255,145,0.15);
+        border-radius: var(--radius-lg);
+        display: none;
+        position: relative;
+        z-index: 1;
+        animation: fadeSlideUp 0.4s ease;
+      }
+      .decision-result.visible {
+        display: block;
+      }
+      .decision-result h3 {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: var(--accent-green);
+        margin-bottom: 8px;
+      }
+      .decision-result p {
+        font-size: 0.85rem;
+        color: var(--text-secondary);
+        line-height: 1.65;
+      }
+      .decision-result .result-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 14px;
+        padding: 10px 22px;
+        background: var(--accent-green);
+        color: #000;
+        border-radius: var(--radius-full);
+        font-weight: 700;
+        font-size: 0.82rem;
+        transition: all var(--transition);
+      }
+      .decision-result .result-link:hover {
+        box-shadow: 0 0 24px rgba(76,255,145,0.35);
+        filter: brightness(1.1);
+        transform: translateY(-2px);
+      }
+      .decision-restart {
+        margin-top: 16px;
+        padding: 8px 20px;
+        background: transparent;
+        border: 1px solid var(--border);
+        color: var(--text-muted);
+        font-family: var(--font);
+        font-size: 0.75rem;
+        font-weight: 600;
+        border-radius: var(--radius-full);
+        cursor: pointer;
+        transition: all var(--transition);
+      }
+      .decision-restart:hover {
+        color: var(--text-secondary);
+        border-color: var(--border-glow);
+      }
+      .decision-step {
+        font-size: 0.68rem;
+        color: var(--text-muted);
+        margin-bottom: 12px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        position: relative;
+        z-index: 1;
+      }
+      .decision-breadcrumb {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        justify-content: center;
+        margin-bottom: 20px;
+        position: relative;
+        z-index: 1;
+      }
+      .bc-pill {
+        font-size: 0.62rem;
+        padding: 3px 10px;
+        border-radius: var(--radius-full);
+        background: rgba(68,138,255,0.1);
+        color: var(--accent-blue);
+        font-weight: 600;
+      }
+      .bc-arrow {
+        color: var(--text-muted);
+        font-size: 0.65rem;
+        align-self: center;
+      }
+
+      /* ===== Code Snippets ===== */
+      .code-cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 20px;
+      }
+      .code-card {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        transition: all var(--transition);
+      }
+      .code-card:hover {
+        border-color: var(--border-glow);
+        transform: translateY(-3px);
+      }
+      .code-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 18px;
+        border-bottom: 1px solid var(--border-subtle);
+        background: rgba(255,255,255,0.015);
+      }
+      .code-card-header h3 {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .code-card-header .lang-tag {
+        font-size: 0.58rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        padding: 3px 8px;
+        border-radius: var(--radius-sm);
+        background: rgba(255,145,0,0.1);
+        color: var(--accent-orange);
+      }
+      .code-block {
+        padding: 16px 18px;
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        line-height: 1.8;
+        color: var(--text-secondary);
+        overflow-x: auto;
+        white-space: pre;
+      }
+      .code-block::-webkit-scrollbar {
+        height: 3px;
+      }
+      .code-block::-webkit-scrollbar-thumb {
+        background: rgba(255,255,255,0.08);
+        border-radius: 2px;
+      }
+      .code-kw { color: #c792ea; }
+      .code-type { color: #82aaff; }
+      .code-str { color: #c3e88d; }
+      .code-num { color: #f78c6c; }
+      .code-comment { color: #546e7a; font-style: italic; }
+      .code-method { color: #eeffff; }
+      .code-generic { color: #89ddff; }
+
+      /* ===== Performance Bars (Visual comparison) ===== */
+      .perf-bars {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+        margin-top: 24px;
+      }
+      .perf-bar-card {
+        padding: 20px 22px;
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        transition: all var(--transition);
+      }
+      .perf-bar-card:hover {
+        border-color: var(--border-glow);
+      }
+      .perf-bar-title {
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-primary);
+        margin-bottom: 14px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .perf-bar-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+      }
+      .perf-bar-label {
+        font-size: 0.68rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        width: 90px;
+        font-family: var(--font-mono);
+        flex-shrink: 0;
+      }
+      .perf-bar-track {
+        flex: 1;
+        height: 8px;
+        background: rgba(255,255,255,0.04);
+        border-radius: 4px;
+        overflow: hidden;
+        position: relative;
+      }
+      .perf-bar-fill {
+        height: 100%;
+        border-radius: 4px;
+        transition: width 1s ease;
+        width: 0;
+      }
+      .perf-bar-fill.animated {
+        /* width is set via JS */
+      }
+      .perf-bar-value {
+        font-size: 0.62rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        font-family: var(--font-mono);
+        width: 48px;
+        text-align: right;
+        flex-shrink: 0;
+      }
+
+      /* ===== Method Reference Cards ===== */
+      .method-cards {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 40px;
+      }
+      .method-card {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        transition: all var(--transition);
+      }
+      .method-card:hover {
+        border-color: var(--border-glow);
+      }
+      .method-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 24px;
+        cursor: pointer;
+        user-select: none;
+        transition: background var(--transition);
+      }
+      .method-card-header:hover {
+        background: rgba(255,255,255,0.02);
+      }
+      .method-card-header-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .mc-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: var(--radius-md);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+      .mc-title {
+        font-size: 1.05rem;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+      }
+      .mc-subtitle {
+        font-size: 0.7rem;
+        color: var(--text-muted);
+        font-weight: 500;
+        margin-top: 2px;
+      }
+      .mc-count {
+        font-size: 0.68rem;
+        font-weight: 700;
+        padding: 4px 12px;
+        border-radius: var(--radius-full);
+        background: rgba(255,255,255,0.04);
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+      }
+      .mc-chevron {
+        width: 20px;
+        height: 20px;
+        color: var(--text-muted);
+        transition: transform 0.3s ease;
+        flex-shrink: 0;
+        margin-left: 12px;
+      }
+      .method-card.open .mc-chevron {
+        transform: rotate(180deg);
+      }
+      .method-card-body {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+      }
+      .method-card.open .method-card-body {
+        max-height: 3000px;
+      }
+      .method-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1px;
+        background: var(--border-subtle);
+        border-top: 1px solid var(--border-subtle);
+      }
+      .method-item {
+        padding: 14px 24px;
+        background: var(--bg-panel);
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        transition: background var(--transition);
+      }
+      .method-item:hover {
+        background: rgba(255,255,255,0.02);
+      }
+      .method-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .method-name {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        font-weight: 700;
+        color: var(--text-primary);
+      }
+      .method-badge {
+        font-size: 0.6rem;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: var(--radius-sm);
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+      .mb-o1 {
+        background: rgba(76,255,145,0.1);
+        color: var(--accent-green);
+        border: 1px solid rgba(76,255,145,0.2);
+      }
+      .mb-o1a {
+        background: rgba(76,255,145,0.07);
+        color: #8aff8a;
+        border: 1px solid rgba(76,255,145,0.15);
+      }
+      .mb-ologn {
+        background: rgba(255,193,7,0.1);
+        color: var(--accent-amber);
+        border: 1px solid rgba(255,193,7,0.2);
+      }
+      .mb-on {
+        background: rgba(255,82,82,0.08);
+        color: var(--accent-red);
+        border: 1px solid rgba(255,82,82,0.15);
+      }
+      .mb-na {
+        background: rgba(255,255,255,0.03);
+        color: var(--text-muted);
+        border: 1px solid var(--border);
+      }
+      .method-desc {
+        font-size: 0.68rem;
+        color: var(--text-muted);
+        line-height: 1.5;
+      }
+      .mc-interfaces {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        padding: 0 24px 14px;
+      }
+      .mc-iface-tag {
+        font-size: 0.58rem;
+        font-weight: 700;
+        padding: 3px 8px;
+        border-radius: var(--radius-sm);
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      @media (max-width: 768px) {
+        .complexity-table-wrapper { font-size: 0.75rem; }
+        .code-cards-grid { grid-template-columns: 1fr; }
+        .decision-options { flex-direction: column; align-items: center; }
+        .decision-btn { width: 100%; max-width: 320px; }
+        .method-grid { grid-template-columns: 1fr; }
+        .method-card-header { padding: 14px 16px; }
+        .method-item { padding: 12px 16px; }
+      }
+      .mb-interactive {
+        background: rgba(68,138,255,0.12);
+        color: var(--accent-blue);
+        border: 1px solid rgba(68,138,255,0.25);
+        font-family: var(--font);
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 3px;
+        transition: all var(--transition);
+      }
+      .mb-interactive:hover {
+        background: rgba(68,138,255,0.22);
+        box-shadow: 0 0 12px rgba(68,138,255,0.2);
+        transform: translateY(-1px);
+      }
+      .method-item.has-viz {
+        background: rgba(68,138,255,0.02);
+      }
+      .method-item.has-viz:hover {
+        background: rgba(68,138,255,0.05);
+      }
     </style>
   </head>
   <body>
@@ -1115,12 +1733,15 @@
               <polyline points="8 6 2 12 8 18"></polyline>
             </svg>
           </div>
-          Collections Visualization by HARSHIT
+          Collections Visualization by Nishith
         </a>
         <div class="nav-links">
           <a href="#why">Why DSA</a>
-          <a href="#hierarchy">Hierarchy</a>
           <a href="#visualizers">Visualizers</a>
+          <a href="#complexity">Complexity</a>
+          <a href="#decision">Picker</a>
+          <a href="#hierarchy">Hierarchy</a>
+          <a href="#snippets">Code</a>
         </div>
       </div>
     </nav>
@@ -1346,7 +1967,7 @@
       </div>
       <div class="cards-grid reveal">
         <!-- 1. ArrayList Card -->
-        <a href="ArrayList/index.html" target="_blank" class="collection-card card-arraylist" id="card-arraylist">
+        <a href="ArrayList/index.html" class="collection-card card-arraylist" id="card-arraylist">
           <div class="card-icon card-icon-arraylist">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="18" height="18" rx="2" />
@@ -1376,7 +1997,7 @@
         </a>
 
         <!-- 2. LinkedList Card -->
-        <a href="LinkedList/index.html" target="_blank" class="collection-card card-linkedlist" id="card-linkedlist">
+        <a href="LinkedList/index.html" class="collection-card card-linkedlist" id="card-linkedlist">
           <div class="card-icon card-icon-linkedlist">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="5" cy="12" r="2.5" />
@@ -1407,7 +2028,7 @@
         </a>
 
         <!-- 3. ArrayDeque Card -->
-        <a href="ArrayDeque/index.html" target="_blank" class="collection-card card-arraydeque" id="card-arraydeque">
+        <a href="ArrayDeque/index.html" class="collection-card card-arraydeque" id="card-arraydeque">
           <div class="card-icon card-icon-arraydeque">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="10" />
@@ -1436,7 +2057,7 @@
         </a>
 
         <!-- 4. PriorityQueue Card -->
-        <a href="PriorityQueue/index.html" target="_blank" class="collection-card card-priorityqueue" id="card-priorityqueue">
+        <a href="PriorityQueue/index.html" class="collection-card card-priorityqueue" id="card-priorityqueue">
           <div class="card-icon card-icon-priorityqueue">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2" />
@@ -1465,7 +2086,7 @@
         </a>
 
         <!-- 5. TreeSet Card -->
-        <a href="TreeSet/index.html" target="_blank" class="collection-card card-treeset" id="card-treeset">
+        <a href="TreeSet/index.html" class="collection-card card-treeset" id="card-treeset">
           <div class="card-icon card-icon-treeset">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="6" r="3" />
@@ -1496,6 +2117,481 @@
             <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="12 5 19 12 12 19" /></svg>
           </div>
         </a>
+      </div>
+    </section>
+
+    <!-- ===== Complexity Comparison Table ===== -->
+    <section class="section" id="complexity">
+      <div class="reveal">
+        <div class="section-label"><span class="line"></span> TIME COMPLEXITY</div>
+        <h2 class="section-title">Every Method,<br>Every Collection</h2>
+        <p class="section-subtitle">
+          Complete method reference with Big-O costs — click any collection to expand and see all its methods.
+        </p>
+      </div>
+
+      <!-- Quick Summary Table -->
+      <div class="complexity-table-wrapper reveal">
+        <table class="complexity-table" id="complexityTable">
+          <thead>
+            <tr>
+              <th>Collection</th>
+              <th>Add (end)</th>
+              <th>Add (index)</th>
+              <th>Remove</th>
+              <th>Get / Access</th>
+              <th>Search</th>
+              <th>Structure</th>
+              <th>Methods</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr data-collection="ArrayList">
+              <td><span class="col-icon" style="background:rgba(255,145,0,0.12);color:var(--accent-orange)">📦</span>ArrayList</td>
+              <td class="tc-fast">O(1)*</td>
+              <td class="tc-slow">O(n)</td>
+              <td class="tc-slow">O(n)</td>
+              <td class="tc-fast">O(1)</td>
+              <td class="tc-slow">O(n)</td>
+              <td>Dynamic Array</td>
+              <td style="color:var(--text-muted)">16 methods</td>
+            </tr>
+            <tr data-collection="LinkedList">
+              <td><span class="col-icon" style="background:rgba(100,255,218,0.12);color:var(--accent-teal)">🔗</span>LinkedList</td>
+              <td class="tc-fast">O(1)</td>
+              <td class="tc-slow">O(n)</td>
+              <td class="tc-fast">O(1)*</td>
+              <td class="tc-slow">O(n)</td>
+              <td class="tc-slow">O(n)</td>
+              <td>Doubly-Linked</td>
+              <td style="color:var(--text-muted)">22 methods</td>
+            </tr>
+            <tr data-collection="ArrayDeque">
+              <td><span class="col-icon" style="background:rgba(24,255,255,0.12);color:var(--accent-cyan)">🔄</span>ArrayDeque</td>
+              <td class="tc-fast">O(1)*</td>
+              <td class="tc-na">N/A</td>
+              <td class="tc-fast">O(1)</td>
+              <td class="tc-na">N/A</td>
+              <td class="tc-slow">O(n)</td>
+              <td>Circular Buffer</td>
+              <td style="color:var(--text-muted)">16 methods</td>
+            </tr>
+            <tr data-collection="PriorityQueue">
+              <td><span class="col-icon" style="background:rgba(68,138,255,0.12);color:var(--accent-blue)">💎</span>PriorityQueue</td>
+              <td class="tc-med">O(log n)</td>
+              <td class="tc-na">N/A</td>
+              <td class="tc-med">O(log n)</td>
+              <td class="tc-fast">O(1) peek</td>
+              <td class="tc-slow">O(n)</td>
+              <td>Binary Heap</td>
+              <td style="color:var(--text-muted)">10 methods</td>
+            </tr>
+            <tr data-collection="TreeSet">
+              <td><span class="col-icon" style="background:rgba(229,57,53,0.12);color:#ef5350">🌳</span>TreeSet</td>
+              <td class="tc-med">O(log n)</td>
+              <td class="tc-na">N/A</td>
+              <td class="tc-med">O(log n)</td>
+              <td class="tc-med">O(log n)</td>
+              <td class="tc-med">O(log n)</td>
+              <td>Red-Black Tree</td>
+              <td style="color:var(--text-muted)">18 methods</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ===== Detailed Method Reference Cards ===== -->
+      <div class="method-cards reveal">
+
+        <!-- ── ArrayList ── -->
+        <div class="method-card open" id="mc-arraylist">
+          <div class="method-card-header" onclick="this.parentElement.classList.toggle('open')">
+            <div class="method-card-header-left">
+              <div class="mc-icon" style="background:linear-gradient(135deg,var(--accent-orange),var(--accent-amber));color:#000">📦</div>
+              <div>
+                <div class="mc-title">ArrayList&lt;E&gt;</div>
+                <div class="mc-subtitle">java.util.ArrayList — Dynamic Resizable Array</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mc-count">16 methods</span>
+              <svg class="mc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="mc-interfaces">
+            <span class="mc-iface-tag" style="background:rgba(179,136,255,0.1);color:var(--accent-purple)">List</span>
+            <span class="mc-iface-tag" style="background:rgba(179,136,255,0.1);color:var(--accent-purple)">Collection</span>
+            <span class="mc-iface-tag" style="background:rgba(179,136,255,0.1);color:var(--accent-purple)">Iterable</span>
+            <span class="mc-iface-tag" style="background:rgba(179,136,255,0.1);color:var(--accent-purple)">RandomAccess</span>
+            <span class="mc-iface-tag" style="background:rgba(179,136,255,0.1);color:var(--accent-purple)">Serializable</span>
+            <span class="mc-iface-tag" style="background:rgba(179,136,255,0.1);color:var(--accent-purple)">Cloneable</span>
+          </div>
+          <div class="method-card-body">
+            <div class="method-grid">
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">add(E e)</span><span class="method-badge mb-o1a">O(1)*</span></div><div class="method-row"><div class="method-desc">Appends element to end. Amortized O(1) — triggers 1.5× resize when capacity is full.</div><a href="ArrayList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">add(int i, E e)</span><span class="method-badge mb-on">O(n)</span></div><div class="method-row"><div class="method-desc">Inserts at index i. Shifts elements right via System.arraycopy.</div><a href="ArrayList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">get(int i)</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Returns element at index. Direct array access — elementData[i].</div><a href="ArrayList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">set(int i, E e)</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Replaces element at index. Returns old value. Direct array write.</div><a href="ArrayList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">remove(int i)</span><span class="method-badge mb-on">O(n)</span></div><div class="method-row"><div class="method-desc">Removes element at index. Shifts elements left via System.arraycopy.</div><a href="ArrayList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">remove(Object o)</span><span class="method-badge mb-on">O(n)</span></div><div class="method-desc">Removes first occurrence. Linear search + shift left.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">contains(Object o)</span><span class="method-badge mb-on">O(n)</span></div><div class="method-desc">Linear search using equals(). Returns true/false.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">indexOf(Object o)</span><span class="method-badge mb-on">O(n)</span></div><div class="method-desc">Returns index of first occurrence, or -1. Scans from index 0.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">lastIndexOf(Object o)</span><span class="method-badge mb-on">O(n)</span></div><div class="method-desc">Returns index of last occurrence, or -1. Scans from end.</div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">size()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Returns number of elements. Stored as int field.</div><a href="ArrayList/index.html" class="method-badge mb-interactive">🎮 Live</a></div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">isEmpty()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-desc">Returns true if size == 0.</div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">clear()</span><span class="method-badge mb-on">O(n)</span></div><div class="method-row"><div class="method-desc">Sets all array elements to null. Size becomes 0.</div><a href="ArrayList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">addAll(Collection)</span><span class="method-badge mb-on">O(n+m)</span></div><div class="method-desc">Appends all elements from another collection. May trigger resize.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">subList(from, to)</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-desc">Returns a view of the portion. Changes reflect in original list.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">toArray()</span><span class="method-badge mb-on">O(n)</span></div><div class="method-desc">Copies all elements to a new Object[] array.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">trimToSize()</span><span class="method-badge mb-on">O(n)</span></div><div class="method-desc">Trims internal array capacity to current size. Saves memory.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── LinkedList ── -->
+        <div class="method-card" id="mc-linkedlist">
+          <div class="method-card-header" onclick="this.parentElement.classList.toggle('open')">
+            <div class="method-card-header-left">
+              <div class="mc-icon" style="background:linear-gradient(135deg,var(--accent-teal),var(--accent-cyan));color:#000">🔗</div>
+              <div>
+                <div class="mc-title">LinkedList&lt;E&gt;</div>
+                <div class="mc-subtitle">java.util.LinkedList — Doubly-Linked List (List + Deque + Queue + Stack)</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mc-count">22 methods</span>
+              <svg class="mc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="mc-interfaces">
+            <span class="mc-iface-tag" style="background:rgba(100,255,218,0.1);color:var(--accent-teal)">List</span>
+            <span class="mc-iface-tag" style="background:rgba(100,255,218,0.1);color:var(--accent-teal)">Deque</span>
+            <span class="mc-iface-tag" style="background:rgba(100,255,218,0.1);color:var(--accent-teal)">Queue</span>
+            <span class="mc-iface-tag" style="background:rgba(100,255,218,0.1);color:var(--accent-teal)">Collection</span>
+            <span class="mc-iface-tag" style="background:rgba(100,255,218,0.1);color:var(--accent-teal)">Iterable</span>
+            <span class="mc-iface-tag" style="background:rgba(100,255,218,0.1);color:var(--accent-teal)">Serializable</span>
+            <span class="mc-iface-tag" style="background:rgba(100,255,218,0.1);color:var(--accent-teal)">Cloneable</span>
+          </div>
+          <div class="method-card-body">
+            <div class="method-grid">
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">addFirst(E e)</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Inserts at head. Creates new node, updates first pointer.</div><a href="LinkedList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">addLast(E e)</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Appends at tail. Creates new node, updates last pointer.</div><a href="LinkedList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">add(E e)</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-desc">Same as addLast(). Appends to tail of the list.</div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">add(int i, E e)</span><span class="method-badge mb-on">O(n)</span></div><div class="method-row"><div class="method-desc">Inserts at index i. Requires O(n) traversal to find position.</div><a href="LinkedList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">removeFirst()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Removes and returns head element. Updates first pointer.</div><a href="LinkedList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">removeLast()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Removes and returns tail element. Updates last pointer (doubly-linked!).</div><a href="LinkedList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">remove(int i)</span><span class="method-badge mb-on">O(n)</span></div><div class="method-row"><div class="method-desc">Removes at index. Traverses from optimal end (first or last).</div><a href="LinkedList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">remove(Object o)</span><span class="method-badge mb-on">O(n)</span></div><div class="method-desc">Removes first occurrence. Linear search then O(1) unlink.</div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">get(int i)</span><span class="method-badge mb-on">O(n)</span></div><div class="method-row"><div class="method-desc">Returns element at index. Traverses from closer end.</div><a href="LinkedList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">set(int i, E e)</span><span class="method-badge mb-on">O(n)</span></div><div class="method-desc">Replaces element at index. Requires traversal to find the node.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">getFirst()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-desc">Returns head element without removal. Throws if empty.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">getLast()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-desc">Returns tail element without removal. Throws if empty.</div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">peekFirst()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Returns head or null if empty. Does not throw.</div><a href="LinkedList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">peekLast()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Returns tail or null if empty. Does not throw.</div><a href="LinkedList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">offer(E e)</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Queue method: adds to tail. Returns true. Same as addLast().</div><a href="LinkedList/index.html" class="method-badge mb-interactive">🎮 Queue mode</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">poll()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Queue method: removes and returns head, or null if empty.</div><a href="LinkedList/index.html" class="method-badge mb-interactive">🎮 Queue mode</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">peek()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Queue method: returns head without removal, or null if empty.</div><a href="LinkedList/index.html" class="method-badge mb-interactive">🎮 Queue mode</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">push(E e)</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Stack method: pushes to head. Same as addFirst().</div><a href="LinkedList/index.html" class="method-badge mb-interactive">🎮 Stack mode</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">pop()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Stack method: removes and returns head. Same as removeFirst().</div><a href="LinkedList/index.html" class="method-badge mb-interactive">🎮 Stack mode</a></div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">contains(Object o)</span><span class="method-badge mb-on">O(n)</span></div><div class="method-desc">Linear search through all nodes using equals().</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">size()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-desc">Returns number of nodes. Maintained as int field.</div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">clear()</span><span class="method-badge mb-on">O(n)</span></div><div class="method-row"><div class="method-desc">Unlinks all nodes. Sets first/last to null, size to 0.</div><a href="LinkedList/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── ArrayDeque ── -->
+        <div class="method-card" id="mc-arraydeque">
+          <div class="method-card-header" onclick="this.parentElement.classList.toggle('open')">
+            <div class="method-card-header-left">
+              <div class="mc-icon" style="background:linear-gradient(135deg,var(--accent-cyan),var(--accent-blue));color:#fff">🔄</div>
+              <div>
+                <div class="mc-title">ArrayDeque&lt;E&gt;</div>
+                <div class="mc-subtitle">java.util.ArrayDeque — Circular Buffer (Deque + Queue + Stack)</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mc-count">16 methods</span>
+              <svg class="mc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="mc-interfaces">
+            <span class="mc-iface-tag" style="background:rgba(24,255,255,0.1);color:var(--accent-cyan)">Deque</span>
+            <span class="mc-iface-tag" style="background:rgba(24,255,255,0.1);color:var(--accent-cyan)">Queue</span>
+            <span class="mc-iface-tag" style="background:rgba(24,255,255,0.1);color:var(--accent-cyan)">Collection</span>
+            <span class="mc-iface-tag" style="background:rgba(24,255,255,0.1);color:var(--accent-cyan)">Iterable</span>
+            <span class="mc-iface-tag" style="background:rgba(24,255,255,0.1);color:var(--accent-cyan)">Serializable</span>
+            <span class="mc-iface-tag" style="background:rgba(24,255,255,0.1);color:var(--accent-cyan)">Cloneable</span>
+          </div>
+          <div class="method-card-body">
+            <div class="method-grid">
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">addFirst(E e)</span><span class="method-badge mb-o1a">O(1)*</span></div><div class="method-row"><div class="method-desc">Inserts at head. Decrements head pointer (wraps circularly). May trigger 2× resize.</div><a href="ArrayDeque/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">addLast(E e)</span><span class="method-badge mb-o1a">O(1)*</span></div><div class="method-row"><div class="method-desc">Inserts at tail. Increments tail pointer (wraps circularly). May trigger 2× resize.</div><a href="ArrayDeque/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">offerFirst(E e)</span><span class="method-badge mb-o1a">O(1)*</span></div><div class="method-desc">Same as addFirst() but returns boolean. Never returns false for ArrayDeque.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">offerLast(E e)</span><span class="method-badge mb-o1a">O(1)*</span></div><div class="method-desc">Same as addLast() but returns boolean. Never returns false for ArrayDeque.</div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">removeFirst()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Removes and returns head. Throws NoSuchElementException if empty.</div><a href="ArrayDeque/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">removeLast()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Removes and returns tail. Throws NoSuchElementException if empty.</div><a href="ArrayDeque/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">pollFirst()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-desc">Removes and returns head, or null if empty. Does not throw.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">pollLast()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-desc">Removes and returns tail, or null if empty. Does not throw.</div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">peekFirst()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Returns head without removal, or null if empty.</div><a href="ArrayDeque/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">peekLast()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Returns tail without removal, or null if empty.</div><a href="ArrayDeque/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">push(E e)</span><span class="method-badge mb-o1a">O(1)*</span></div><div class="method-row"><div class="method-desc">Stack method: same as addFirst(). Use ArrayDeque instead of Stack!</div><a href="ArrayDeque/index.html" class="method-badge mb-interactive">🎮 Stack mode</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">pop()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Stack method: same as removeFirst(). Removes head.</div><a href="ArrayDeque/index.html" class="method-badge mb-interactive">🎮 Stack mode</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">offer(E e)</span><span class="method-badge mb-o1a">O(1)*</span></div><div class="method-row"><div class="method-desc">Queue method: same as addLast(). Adds at tail.</div><a href="ArrayDeque/index.html" class="method-badge mb-interactive">🎮 Queue mode</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">poll()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Queue method: same as pollFirst(). Removes from head.</div><a href="ArrayDeque/index.html" class="method-badge mb-interactive">🎮 Queue mode</a></div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">contains(Object o)</span><span class="method-badge mb-on">O(n)</span></div><div class="method-desc">Linear scan through circular buffer using equals().</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">size()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-desc">Returns (tail - head) & (capacity - 1). Constant time.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── PriorityQueue ── -->
+        <div class="method-card" id="mc-priorityqueue">
+          <div class="method-card-header" onclick="this.parentElement.classList.toggle('open')">
+            <div class="method-card-header-left">
+              <div class="mc-icon" style="background:linear-gradient(135deg,var(--accent-blue),var(--accent-purple));color:#fff">💎</div>
+              <div>
+                <div class="mc-title">PriorityQueue&lt;E&gt;</div>
+                <div class="mc-subtitle">java.util.PriorityQueue — Binary Min-Heap (or Max-Heap with Comparator)</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mc-count">10 methods</span>
+              <svg class="mc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="mc-interfaces">
+            <span class="mc-iface-tag" style="background:rgba(68,138,255,0.1);color:var(--accent-blue)">Queue</span>
+            <span class="mc-iface-tag" style="background:rgba(68,138,255,0.1);color:var(--accent-blue)">Collection</span>
+            <span class="mc-iface-tag" style="background:rgba(68,138,255,0.1);color:var(--accent-blue)">Iterable</span>
+            <span class="mc-iface-tag" style="background:rgba(68,138,255,0.1);color:var(--accent-blue)">Serializable</span>
+          </div>
+          <div class="method-card-body">
+            <div class="method-grid">
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">add(E e) / offer(E e)</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-row"><div class="method-desc">Inserts element and performs heapify-up (sift-up). Swaps with parent while heap property is violated.</div><a href="PriorityQueue/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">poll()</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-row"><div class="method-desc">Removes and returns root (min/max). Moves last element to root and performs heapify-down.</div><a href="PriorityQueue/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">peek()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-row"><div class="method-desc">Returns root element without removal. Returns null if empty. Direct array[0] access.</div><a href="PriorityQueue/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">remove(Object o)</span><span class="method-badge mb-on">O(n)</span></div><div class="method-desc">Removes specific element. O(n) search + O(log n) heapify. Overall O(n).</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">contains(Object o)</span><span class="method-badge mb-on">O(n)</span></div><div class="method-desc">Linear scan through internal array. Heap order doesn't help for arbitrary search.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">size()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-desc">Returns current number of elements in the heap.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">isEmpty()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-desc">Returns true if heap has no elements.</div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">clear()</span><span class="method-badge mb-on">O(n)</span></div><div class="method-row"><div class="method-desc">Nulls out all elements in internal array. Size set to 0.</div><a href="PriorityQueue/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">toArray()</span><span class="method-badge mb-on">O(n)</span></div><div class="method-desc">Returns array copy. ⚠️ NOT in sorted order — it's heap order!</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">comparator()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-desc">Returns the Comparator used, or null if using natural ordering.</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── TreeSet ── -->
+        <div class="method-card" id="mc-treeset">
+          <div class="method-card-header" onclick="this.parentElement.classList.toggle('open')">
+            <div class="method-card-header-left">
+              <div class="mc-icon" style="background:linear-gradient(135deg,#e53935,#b71c1c);color:#fff">🌳</div>
+              <div>
+                <div class="mc-title">TreeSet&lt;E&gt;</div>
+                <div class="mc-subtitle">java.util.TreeSet — Red-Black Tree (Sorted & Navigable Set)</div>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="mc-count">18 methods</span>
+              <svg class="mc-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+          </div>
+          <div class="mc-interfaces">
+            <span class="mc-iface-tag" style="background:rgba(229,57,53,0.1);color:#ef5350">NavigableSet</span>
+            <span class="mc-iface-tag" style="background:rgba(229,57,53,0.1);color:#ef5350">SortedSet</span>
+            <span class="mc-iface-tag" style="background:rgba(229,57,53,0.1);color:#ef5350">Set</span>
+            <span class="mc-iface-tag" style="background:rgba(229,57,53,0.1);color:#ef5350">Collection</span>
+            <span class="mc-iface-tag" style="background:rgba(229,57,53,0.1);color:#ef5350">Iterable</span>
+            <span class="mc-iface-tag" style="background:rgba(229,57,53,0.1);color:#ef5350">Serializable</span>
+            <span class="mc-iface-tag" style="background:rgba(229,57,53,0.1);color:#ef5350">Cloneable</span>
+          </div>
+          <div class="method-card-body">
+            <div class="method-grid">
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">add(E e)</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-row"><div class="method-desc">Inserts element. Traverses tree to find position, then rebalances (rotations + recoloring).</div><a href="TreeSet/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">remove(Object o)</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-row"><div class="method-desc">Removes element. Finds node O(log n) then removes + rebalances the Red-Black Tree.</div><a href="TreeSet/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">contains(Object o)</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-row"><div class="method-desc">Binary search down the tree. Compares at each level.</div><a href="TreeSet/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">first()</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-row"><div class="method-desc">Returns minimum element. Follows left children to leftmost node.</div><a href="TreeSet/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">last()</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-row"><div class="method-desc">Returns maximum element. Follows right children to rightmost node.</div><a href="TreeSet/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">floor(E e)</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-desc">Greatest element ≤ e, or null. NavigableSet method.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">ceiling(E e)</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-desc">Smallest element ≥ e, or null. NavigableSet method.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">lower(E e)</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-desc">Greatest element strictly < e, or null.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">higher(E e)</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-desc">Smallest element strictly > e, or null.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">pollFirst()</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-desc">Removes and returns the minimum element.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">pollLast()</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-desc">Removes and returns the maximum element.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">subSet(from, to)</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-desc">Returns view of elements in range [from, to). Backed by same tree.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">headSet(E to)</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-desc">Returns view of elements strictly less than 'to'.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">tailSet(E from)</span><span class="method-badge mb-ologn">O(log n)</span></div><div class="method-desc">Returns view of elements ≥ 'from'.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">descendingSet()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-desc">Returns reverse-order view of the set. Backed by same tree.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">size()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-desc">Returns number of elements in the set.</div></div>
+              <div class="method-item"><div class="method-row"><span class="method-name">isEmpty()</span><span class="method-badge mb-o1">O(1)</span></div><div class="method-desc">Returns true if no elements in set.</div></div>
+              <div class="method-item has-viz"><div class="method-row"><span class="method-name">clear()</span><span class="method-badge mb-on">O(n)</span></div><div class="method-row"><div class="method-desc">Removes all elements. Walks and clears the entire tree.</div><a href="TreeSet/index.html" class="method-badge mb-interactive">🎮 Try it</a></div></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Performance Visual Bars -->
+      <div class="perf-bars reveal" id="perfBars">
+        <div class="perf-bar-card">
+          <div class="perf-bar-title">⚡ Random Access Speed</div>
+          <div class="perf-bar-row"><span class="perf-bar-label">ArrayList</span><div class="perf-bar-track"><div class="perf-bar-fill" data-width="98" style="background:var(--accent-green)"></div></div><span class="perf-bar-value">O(1)</span></div>
+          <div class="perf-bar-row"><span class="perf-bar-label">LinkedList</span><div class="perf-bar-track"><div class="perf-bar-fill" data-width="20" style="background:var(--accent-red)"></div></div><span class="perf-bar-value">O(n)</span></div>
+          <div class="perf-bar-row"><span class="perf-bar-label">TreeSet</span><div class="perf-bar-track"><div class="perf-bar-fill" data-width="60" style="background:var(--accent-amber)"></div></div><span class="perf-bar-value">O(log n)</span></div>
+        </div>
+        <div class="perf-bar-card">
+          <div class="perf-bar-title">🔄 Insertion at Ends</div>
+          <div class="perf-bar-row"><span class="perf-bar-label">ArrayList</span><div class="perf-bar-track"><div class="perf-bar-fill" data-width="85" style="background:var(--accent-green)"></div></div><span class="perf-bar-value">O(1)*</span></div>
+          <div class="perf-bar-row"><span class="perf-bar-label">LinkedList</span><div class="perf-bar-track"><div class="perf-bar-fill" data-width="98" style="background:var(--accent-green)"></div></div><span class="perf-bar-value">O(1)</span></div>
+          <div class="perf-bar-row"><span class="perf-bar-label">ArrayDeque</span><div class="perf-bar-track"><div class="perf-bar-fill" data-width="95" style="background:var(--accent-green)"></div></div><span class="perf-bar-value">O(1)*</span></div>
+          <div class="perf-bar-row"><span class="perf-bar-label">PriorityQueue</span><div class="perf-bar-track"><div class="perf-bar-fill" data-width="60" style="background:var(--accent-amber)"></div></div><span class="perf-bar-value">O(log n)</span></div>
+        </div>
+        <div class="perf-bar-card">
+          <div class="perf-bar-title">🔍 Search / Contains</div>
+          <div class="perf-bar-row"><span class="perf-bar-label">ArrayList</span><div class="perf-bar-track"><div class="perf-bar-fill" data-width="20" style="background:var(--accent-red)"></div></div><span class="perf-bar-value">O(n)</span></div>
+          <div class="perf-bar-row"><span class="perf-bar-label">LinkedList</span><div class="perf-bar-track"><div class="perf-bar-fill" data-width="20" style="background:var(--accent-red)"></div></div><span class="perf-bar-value">O(n)</span></div>
+          <div class="perf-bar-row"><span class="perf-bar-label">TreeSet</span><div class="perf-bar-track"><div class="perf-bar-fill" data-width="70" style="background:var(--accent-amber)"></div></div><span class="perf-bar-value">O(log n)</span></div>
+          <div class="perf-bar-row"><span class="perf-bar-label">PriorityQueue</span><div class="perf-bar-track"><div class="perf-bar-fill" data-width="20" style="background:var(--accent-red)"></div></div><span class="perf-bar-value">O(n)</span></div>
+        </div>
+        <div class="perf-bar-card">
+          <div class="perf-bar-title">💾 Memory Efficiency</div>
+          <div class="perf-bar-row"><span class="perf-bar-label">ArrayList</span><div class="perf-bar-track"><div class="perf-bar-fill" data-width="90" style="background:var(--accent-green)"></div></div><span class="perf-bar-value">Low</span></div>
+          <div class="perf-bar-row"><span class="perf-bar-label">LinkedList</span><div class="perf-bar-track"><div class="perf-bar-fill" data-width="30" style="background:var(--accent-red)"></div></div><span class="perf-bar-value">High</span></div>
+          <div class="perf-bar-row"><span class="perf-bar-label">ArrayDeque</span><div class="perf-bar-track"><div class="perf-bar-fill" data-width="88" style="background:var(--accent-green)"></div></div><span class="perf-bar-value">Low</span></div>
+          <div class="perf-bar-row"><span class="perf-bar-label">TreeSet</span><div class="perf-bar-track"><div class="perf-bar-fill" data-width="35" style="background:var(--accent-red)"></div></div><span class="perf-bar-value">High</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Big-O Complexity Visual Chart ===== -->
+    <section class="section" style="padding-top: 0">
+      <div class="chart-container reveal">
+        <div class="chart-canvas-wrap">
+          <canvas id="bigOChart"></canvas>
+        </div>
+        <div class="chart-legend">
+          <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--accent-green)"></div>O(1) — Constant</div>
+          <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--accent-amber)"></div>O(log n) — Logarithmic</div>
+          <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--accent-red)"></div>O(n) — Linear</div>
+          <div class="chart-legend-item"><div class="chart-legend-dot" style="background:var(--accent-purple)"></div>O(n log n) — Linearithmic</div>
+          <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#ff1744"></div>O(n²) — Quadratic</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== "Which Collection?" Decision Tool ===== -->
+    <section class="section" id="decision">
+      <div class="reveal">
+        <div class="section-label"><span class="line"></span> INTERACTIVE TOOL</div>
+        <h2 class="section-title">Which Collection<br>Should You Use?</h2>
+        <p class="section-subtitle">
+          Answer a few questions about your use case, and we'll recommend the right Java Collection.
+        </p>
+      </div>
+      <div class="decision-tool reveal" id="decisionTool">
+        <div class="decision-breadcrumb" id="decisionBreadcrumb"></div>
+        <div class="decision-step" id="decisionStep">STEP 1 OF 4</div>
+        <div class="decision-question" id="decisionQuestion">Do you need key-value pairs?</div>
+        <div class="decision-options" id="decisionOptions"></div>
+        <div class="decision-result" id="decisionResult"></div>
+      </div>
+    </section>
+
+    <!-- ===== Java Code Snippets ===== -->
+    <section class="section" id="snippets">
+      <div class="reveal">
+        <div class="section-label"><span class="line"></span> REAL JAVA CODE</div>
+        <h2 class="section-title">Common Patterns<br>& Usage Examples</h2>
+        <p class="section-subtitle">
+          Copy-paste ready Java code snippets showing the most common operations for each collection.
+        </p>
+      </div>
+      <div class="code-cards-grid reveal">
+        <div class="code-card">
+          <div class="code-card-header">
+            <h3>📦 ArrayList Basics</h3>
+            <span class="lang-tag">Java</span>
+          </div>
+          <div class="code-block"><span class="code-type">ArrayList</span><span class="code-generic">&lt;String&gt;</span> names = <span class="code-kw">new</span> <span class="code-type">ArrayList</span><span class="code-generic">&lt;&gt;</span>();
+names.<span class="code-method">add</span>(<span class="code-str">"Alice"</span>);     <span class="code-comment">// O(1) amortized</span>
+names.<span class="code-method">add</span>(<span class="code-num">0</span>, <span class="code-str">"Bob"</span>);  <span class="code-comment">// O(n) shift right</span>
+<span class="code-type">String</span> first = names.<span class="code-method">get</span>(<span class="code-num">0</span>); <span class="code-comment">// O(1) random access</span>
+names.<span class="code-method">remove</span>(<span class="code-num">1</span>);         <span class="code-comment">// O(n) shift left</span>
+<span class="code-comment">// Capacity grows: 10 → 15 → 22 → 33...</span></div>
+        </div>
+        <div class="code-card">
+          <div class="code-card-header">
+            <h3>🔗 LinkedList as Queue & Stack</h3>
+            <span class="lang-tag">Java</span>
+          </div>
+          <div class="code-block"><span class="code-comment">// As a Queue (FIFO)</span>
+<span class="code-type">Queue</span><span class="code-generic">&lt;Integer&gt;</span> q = <span class="code-kw">new</span> <span class="code-type">LinkedList</span><span class="code-generic">&lt;&gt;</span>();
+q.<span class="code-method">offer</span>(<span class="code-num">10</span>);  q.<span class="code-method">offer</span>(<span class="code-num">20</span>);  q.<span class="code-method">offer</span>(<span class="code-num">30</span>);
+q.<span class="code-method">poll</span>();   <span class="code-comment">// → 10 (FIFO)</span>
+
+<span class="code-comment">// As a Stack (LIFO)</span>
+<span class="code-type">Deque</span><span class="code-generic">&lt;Integer&gt;</span> stack = <span class="code-kw">new</span> <span class="code-type">LinkedList</span><span class="code-generic">&lt;&gt;</span>();
+stack.<span class="code-method">push</span>(<span class="code-num">1</span>); stack.<span class="code-method">push</span>(<span class="code-num">2</span>); stack.<span class="code-method">push</span>(<span class="code-num">3</span>);
+stack.<span class="code-method">pop</span>();   <span class="code-comment">// → 3 (LIFO)</span></div>
+        </div>
+        <div class="code-card">
+          <div class="code-card-header">
+            <h3>🔄 ArrayDeque — Better Stack/Queue</h3>
+            <span class="lang-tag">Java</span>
+          </div>
+          <div class="code-block"><span class="code-comment">// Java docs recommend ArrayDeque over Stack!</span>
+<span class="code-type">Deque</span><span class="code-generic">&lt;String&gt;</span> deque = <span class="code-kw">new</span> <span class="code-type">ArrayDeque</span><span class="code-generic">&lt;&gt;</span>();
+deque.<span class="code-method">addFirst</span>(<span class="code-str">"A"</span>);  <span class="code-comment">// O(1)</span>
+deque.<span class="code-method">addLast</span>(<span class="code-str">"Z"</span>);   <span class="code-comment">// O(1)</span>
+deque.<span class="code-method">peekFirst</span>();     <span class="code-comment">// → "A"</span>
+deque.<span class="code-method">peekLast</span>();      <span class="code-comment">// → "Z"</span>
+<span class="code-comment">// Circular buffer → no wasted space</span>
+<span class="code-comment">// Power-of-2 capacity: 16 → 32 → 64</span></div>
+        </div>
+        <div class="code-card">
+          <div class="code-card-header">
+            <h3>💎 PriorityQueue — Top-K Pattern</h3>
+            <span class="lang-tag">Java</span>
+          </div>
+          <div class="code-block"><span class="code-comment">// Find top 3 largest using min-heap of size K</span>
+<span class="code-type">PriorityQueue</span><span class="code-generic">&lt;Integer&gt;</span> pq = <span class="code-kw">new</span> <span class="code-type">PriorityQueue</span><span class="code-generic">&lt;&gt;</span>();
+<span class="code-kw">int</span>[] nums = {<span class="code-num">5</span>, <span class="code-num">2</span>, <span class="code-num">9</span>, <span class="code-num">1</span>, <span class="code-num">7</span>, <span class="code-num">3</span>, <span class="code-num">8</span>};
+<span class="code-kw">for</span> (<span class="code-kw">int</span> n : nums) {
+    pq.<span class="code-method">offer</span>(n);
+    <span class="code-kw">if</span> (pq.<span class="code-method">size</span>() > <span class="code-num">3</span>) pq.<span class="code-method">poll</span>();
+}
+<span class="code-comment">// pq now has [7, 8, 9] — the top 3!</span></div>
+        </div>
+        <div class="code-card">
+          <div class="code-card-header">
+            <h3>🌳 TreeSet — Sorted Window</h3>
+            <span class="lang-tag">Java</span>
+          </div>
+          <div class="code-block"><span class="code-type">TreeSet</span><span class="code-generic">&lt;Integer&gt;</span> ts = <span class="code-kw">new</span> <span class="code-type">TreeSet</span><span class="code-generic">&lt;&gt;</span>();
+ts.<span class="code-method">add</span>(<span class="code-num">30</span>); ts.<span class="code-method">add</span>(<span class="code-num">10</span>); ts.<span class="code-method">add</span>(<span class="code-num">50</span>); ts.<span class="code-method">add</span>(<span class="code-num">20</span>);
+
+ts.<span class="code-method">first</span>();              <span class="code-comment">// → 10 (minimum)</span>
+ts.<span class="code-method">last</span>();               <span class="code-comment">// → 50 (maximum)</span>
+ts.<span class="code-method">floor</span>(<span class="code-num">25</span>);            <span class="code-comment">// → 20 (≤ 25)</span>
+ts.<span class="code-method">ceiling</span>(<span class="code-num">25</span>);          <span class="code-comment">// → 30 (≥ 25)</span>
+ts.<span class="code-method">subSet</span>(<span class="code-num">10</span>, <span class="code-num">40</span>);       <span class="code-comment">// → [10, 20, 30]</span></div>
+        </div>
+        <div class="code-card">
+          <div class="code-card-header">
+            <h3>🎯 Choosing the Right Collection</h3>
+            <span class="lang-tag">Interview Tip</span>
+          </div>
+          <div class="code-block"><span class="code-comment">// ✅ Random access → ArrayList</span>
+<span class="code-comment">// ✅ Frequent add/remove at ends → ArrayDeque</span>
+<span class="code-comment">// ✅ Need sorted order → TreeSet / TreeMap</span>
+<span class="code-comment">// ✅ Priority ordering → PriorityQueue</span>
+<span class="code-comment">// ✅ FIFO queue → ArrayDeque (NOT LinkedList)</span>
+<span class="code-comment">// ✅ LIFO stack → ArrayDeque (NOT Stack class)</span>
+<span class="code-comment">//</span>
+<span class="code-comment">// ❌ Avoid: Vector, Stack, LinkedList as Queue</span>
+<span class="code-comment">// 💡 ArrayList is the default choice for most cases</span></div>
+        </div>
       </div>
     </section>
 
@@ -1828,19 +2924,29 @@
         </p>
         <div class="footer-links">
           <a href="#why">Why DSA</a>
-          <a href="#hierarchy">Hierarchy</a>
           <a href="#visualizers">Visualizers</a>
+          <a href="#complexity">Complexity</a>
+          <a href="#decision">Picker</a>
+          <a href="#hierarchy">Hierarchy</a>
+          <a href="#snippets">Code</a>
         </div>
       </div>
     </footer>
 
     <script>
-      // Intersection Observer for reveal animations
+      // ===== Intersection Observer for reveal animations =====
       const observer = new IntersectionObserver(
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
               entry.target.classList.add("visible");
+              // Animate perf bars when they come into view
+              if (entry.target.id === 'perfBars') {
+                entry.target.querySelectorAll('.perf-bar-fill').forEach(bar => {
+                  const w = bar.getAttribute('data-width');
+                  setTimeout(() => { bar.style.width = w + '%'; }, 200);
+                });
+              }
             }
           });
         },
@@ -1860,6 +2966,463 @@
             target.scrollIntoView({ behavior: "smooth", block: "start" });
         });
       });
+
+      // ===== Complexity table row highlight =====
+      document.querySelectorAll('#complexityTable tbody tr').forEach(row => {
+        row.addEventListener('mouseenter', () => {
+          document.querySelectorAll('#complexityTable tbody tr').forEach(r => r.classList.remove('active-row'));
+          row.classList.add('active-row');
+        });
+        row.addEventListener('mouseleave', () => row.classList.remove('active-row'));
+      });
+
+      // ===== Big-O Complexity Chart (Canvas) =====
+      (function drawBigOChart() {
+        const canvas = document.getElementById('bigOChart');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let drawn = false;
+
+        function draw() {
+          const dpr = window.devicePixelRatio || 1;
+          const rect = canvas.parentElement.getBoundingClientRect();
+          canvas.width = rect.width * dpr;
+          canvas.height = rect.height * dpr;
+          canvas.style.width = rect.width + 'px';
+          canvas.style.height = rect.height + 'px';
+          ctx.scale(dpr, dpr);
+          const W = rect.width, H = rect.height;
+          const pad = { top: 30, right: 30, bottom: 40, left: 60 };
+          const gw = W - pad.left - pad.right;
+          const gh = H - pad.top - pad.bottom;
+          const maxN = 100, maxY = 120;
+
+          // Background
+          ctx.clearRect(0, 0, W, H);
+
+          // Grid lines
+          ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+          ctx.lineWidth = 1;
+          for (let i = 0; i <= 5; i++) {
+            const y = pad.top + (gh / 5) * i;
+            ctx.beginPath(); ctx.moveTo(pad.left, y); ctx.lineTo(W - pad.right, y); ctx.stroke();
+          }
+          for (let i = 0; i <= 5; i++) {
+            const x = pad.left + (gw / 5) * i;
+            ctx.beginPath(); ctx.moveTo(x, pad.top); ctx.lineTo(x, H - pad.bottom); ctx.stroke();
+          }
+
+          // Axes labels
+          ctx.fillStyle = 'rgba(255,255,255,0.25)';
+          ctx.font = '11px Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText('n (input size) →', W / 2, H - 8);
+          ctx.save();
+          ctx.translate(14, H / 2);
+          ctx.rotate(-Math.PI / 2);
+          ctx.fillText('Operations →', 0, 0);
+          ctx.restore();
+
+          // Y-axis ticks
+          ctx.textAlign = 'right';
+          ctx.font = '10px JetBrains Mono, monospace';
+          ctx.fillStyle = 'rgba(255,255,255,0.2)';
+          for (let i = 0; i <= 5; i++) {
+            const val = Math.round((maxY / 5) * (5 - i));
+            const y = pad.top + (gh / 5) * i;
+            ctx.fillText(val, pad.left - 10, y + 4);
+          }
+          // X-axis ticks
+          ctx.textAlign = 'center';
+          for (let i = 0; i <= 5; i++) {
+            const val = Math.round((maxN / 5) * i);
+            const x = pad.left + (gw / 5) * i;
+            ctx.fillText(val, x, H - pad.bottom + 16);
+          }
+
+          // Complexity functions
+          const functions = [
+            { fn: () => 1, color: '#4cff91', label: 'O(1)' },
+            { fn: n => Math.log2(n + 1) * 3, color: '#ffc107', label: 'O(log n)' },
+            { fn: n => n, color: '#ff5252', label: 'O(n)' },
+            { fn: n => n * Math.log2(n + 1) * 0.15, color: '#b388ff', label: 'O(n log n)' },
+            { fn: n => (n * n) * 0.012, color: '#ff1744', label: 'O(n²)' },
+          ];
+
+          functions.forEach(({ fn, color }) => {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 2.5;
+            ctx.shadowColor = color;
+            ctx.shadowBlur = 8;
+            ctx.beginPath();
+            for (let px = 0; px <= gw; px++) {
+              const n = (px / gw) * maxN;
+              const val = fn(n);
+              const y = pad.top + gh - (val / maxY) * gh;
+              const x = pad.left + px;
+              if (px === 0) ctx.moveTo(x, Math.max(pad.top, y));
+              else ctx.lineTo(x, Math.max(pad.top, y));
+            }
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+          });
+
+          // Axes
+          ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(pad.left, pad.top);
+          ctx.lineTo(pad.left, H - pad.bottom);
+          ctx.lineTo(W - pad.right, H - pad.bottom);
+          ctx.stroke();
+        }
+
+        // Draw on first reveal
+        const chartObs = new IntersectionObserver((entries) => {
+          entries.forEach(e => {
+            if (e.isIntersecting && !drawn) { drawn = true; draw(); }
+          });
+        }, { threshold: 0.2 });
+        chartObs.observe(canvas.closest('.chart-container'));
+        window.addEventListener('resize', () => { if (drawn) draw(); });
+      })();
+
+      // ===== Decision Tool =====
+      (function initDecisionTool() {
+        const tree = {
+          question: 'Do you need key-value pairs (like a dictionary)?',
+          options: [
+            {
+              label: '✅ Yes, I need keys → values',
+              next: {
+                question: 'Do you need ordered keys?',
+                options: [
+                  { label: '✅ Yes, sorted keys', result: { name: 'TreeMap', desc: 'TreeMap keeps keys sorted via a Red-Black Tree. All operations are O(log n). Use when you need range queries or sorted iteration.', link: 'TreeSet/index.html' } },
+                  { label: '❌ No, just fast lookup', result: { name: 'HashMap', desc: 'HashMap provides O(1) average-case get/put via hashing. The most commonly used Map implementation. No ordering guarantee.', link: null } },
+                ]
+              }
+            },
+            {
+              label: '❌ No, just a collection of elements',
+              next: {
+                question: 'Do you need elements in sorted order?',
+                options: [
+                  { label: '✅ Yes, always sorted', result: { name: 'TreeSet', desc: 'TreeSet maintains elements in natural sorted order using a Red-Black Tree. O(log n) for add, remove, contains. Perfect for sorted windows and range queries.', link: 'TreeSet/index.html' } },
+                  {
+                    label: '❌ No, insertion order or by priority',
+                    next: {
+                      question: 'Do you need priority-based access (always get min/max first)?',
+                      options: [
+                        { label: '✅ Yes, priority ordering', result: { name: 'PriorityQueue', desc: 'PriorityQueue is backed by a binary heap. O(log n) insert and poll. O(1) peek. Ideal for top-K problems, task scheduling, and Dijkstra\'s algorithm.', link: 'PriorityQueue/index.html' } },
+                        {
+                          label: '❌ No, just add and remove elements',
+                          next: {
+                            question: 'Do you need random access by index (get(i))?',
+                            options: [
+                              { label: '✅ Yes, access by index', result: { name: 'ArrayList', desc: 'ArrayList provides O(1) random access via an internal array. Best default choice for most use cases. Amortized O(1) append, O(n) insert at middle.', link: 'ArrayList/index.html' } },
+                              {
+                                label: '❌ No, mainly add/remove at the ends',
+                                next: {
+                                  question: 'Which end(s) do you operate on?',
+                                  options: [
+                                    { label: '↔  Both ends (Deque)', result: { name: 'ArrayDeque', desc: 'ArrayDeque is the fastest Deque, Queue, and Stack implementation in Java. Backed by a circular buffer. O(1) addFirst, addLast, removeFirst, removeLast.', link: 'ArrayDeque/index.html' } },
+                                    { label: '➡ One end (Queue/Stack)', result: { name: 'ArrayDeque', desc: 'Java documentation recommends ArrayDeque over Stack class and over LinkedList as Queue. Circular buffer gives O(1) for all single-end operations with less memory overhead.', link: 'ArrayDeque/index.html' } },
+                                    { label: '🔗 I need prev/next traversal', result: { name: 'LinkedList', desc: 'LinkedList is a doubly-linked list. O(1) add/remove at head/tail but O(n) access by index. Use when you truly need node-level pointer manipulation or implement a complex LRU cache.', link: 'LinkedList/index.html' } },
+                                  ]
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        };
+
+        const qEl = document.getElementById('decisionQuestion');
+        const optEl = document.getElementById('decisionOptions');
+        const resEl = document.getElementById('decisionResult');
+        const stepEl = document.getElementById('decisionStep');
+        const bcEl = document.getElementById('decisionBreadcrumb');
+        let history = [];
+        let stepNum = 1;
+
+        function renderNode(node) {
+          qEl.textContent = node.question;
+          stepEl.textContent = `STEP ${stepNum}`;
+          resEl.classList.remove('visible');
+          resEl.innerHTML = '';
+          optEl.innerHTML = '';
+          // Breadcrumbs
+          bcEl.innerHTML = history.map(h => `<span class="bc-pill">${h}</span><span class="bc-arrow">→</span>`).join('');
+
+          node.options.forEach(opt => {
+            const btn = document.createElement('button');
+            btn.className = 'decision-btn';
+            btn.textContent = opt.label;
+            btn.addEventListener('click', () => {
+              history.push(opt.label);
+              stepNum++;
+              if (opt.result) {
+                showResult(opt.result);
+              } else if (opt.next) {
+                renderNode(opt.next);
+              }
+            });
+            optEl.appendChild(btn);
+          });
+        }
+
+        function showResult(r) {
+          optEl.innerHTML = '';
+          qEl.textContent = '';
+          stepEl.textContent = '🎉 RECOMMENDATION';
+          bcEl.innerHTML = history.map(h => `<span class="bc-pill">${h}</span><span class="bc-arrow">→</span>`).join('') + `<span class="bc-pill" style="background:rgba(76,255,145,0.15);color:var(--accent-green)">${r.name}</span>`;
+          let html = `<h3>Use ${r.name}</h3><p>${r.desc}</p>`;
+          if (r.link) {
+            html += `<a href="${r.link}" class="result-link">🚀 Open ${r.name} Visualizer</a>`;
+          }
+          html += `<br><button class="decision-restart" onclick="document.getElementById('decisionTool').__restartDecision()">↩ Start Over</button>`;
+          resEl.innerHTML = html;
+          resEl.classList.add('visible');
+        }
+
+        document.getElementById('decisionTool').__restartDecision = () => {
+          history = [];
+          stepNum = 1;
+          renderNode(tree);
+        };
+
+        renderNode(tree);
+      })();
+
+      // ===== Mini Preview Animations on Collection Cards =====
+      (function initMiniPreviews() {
+        const previews = {
+          'card-arraylist': drawArrayPreview,
+          'card-linkedlist': drawLinkedPreview,
+          'card-arraydeque': drawDequePreview,
+          'card-priorityqueue': drawHeapPreview,
+          'card-treeset': drawTreePreview,
+        };
+
+        Object.entries(previews).forEach(([cardId, drawFn]) => {
+          const card = document.getElementById(cardId);
+          if (!card) return;
+          // Insert preview canvas
+          const tagsEl = card.querySelector('.card-tags');
+          const previewDiv = document.createElement('div');
+          previewDiv.className = 'card-preview';
+          const canvas = document.createElement('canvas');
+          previewDiv.appendChild(canvas);
+          tagsEl.parentNode.insertBefore(previewDiv, tagsEl);
+
+          let animId;
+          let frame = 0;
+
+          function animate() {
+            const dpr = window.devicePixelRatio || 1;
+            const rect = previewDiv.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            canvas.style.width = rect.width + 'px';
+            canvas.style.height = rect.height + 'px';
+            const ctx = canvas.getContext('2d');
+            ctx.scale(dpr, dpr);
+            drawFn(ctx, rect.width, rect.height, frame++);
+            animId = requestAnimationFrame(animate);
+          }
+
+          const obs = new IntersectionObserver(entries => {
+            entries.forEach(e => {
+              if (e.isIntersecting) { frame = 0; animate(); }
+              else { cancelAnimationFrame(animId); }
+            });
+          }, { threshold: 0.1 });
+          obs.observe(card);
+        });
+
+        function drawArrayPreview(ctx, w, h, frame) {
+          ctx.clearRect(0, 0, w, h);
+          const cells = 8;
+          const cw = Math.min(36, (w - 40) / cells);
+          const gap = 3;
+          const startX = (w - (cw + gap) * cells) / 2;
+          const y = h / 2 - 14;
+          const activeIdx = Math.floor(frame / 30) % cells;
+
+          for (let i = 0; i < cells; i++) {
+            const x = startX + i * (cw + gap);
+            const isActive = i === activeIdx;
+            ctx.fillStyle = isActive ? 'rgba(76,255,145,0.2)' : 'rgba(255,255,255,0.04)';
+            ctx.strokeStyle = isActive ? '#4cff91' : 'rgba(255,255,255,0.08)';
+            ctx.lineWidth = isActive ? 1.5 : 1;
+            ctx.beginPath();
+            ctx.roundRect(x, y, cw, 28, 4);
+            ctx.fill();
+            ctx.stroke();
+            // Value
+            ctx.fillStyle = isActive ? '#4cff91' : 'rgba(255,255,255,0.25)';
+            ctx.font = '10px JetBrains Mono';
+            ctx.textAlign = 'center';
+            ctx.fillText((i + 1) * 10, x + cw / 2, y + 18);
+          }
+        }
+
+        function drawLinkedPreview(ctx, w, h, frame) {
+          ctx.clearRect(0, 0, w, h);
+          const nodes = 4;
+          const nw = 36, nh = 22, gap = 28;
+          const totalW = nodes * nw + (nodes - 1) * gap;
+          const startX = (w - totalW) / 2;
+          const y = h / 2 - nh / 2;
+          const pulseIdx = Math.floor(frame / 40) % nodes;
+
+          for (let i = 0; i < nodes; i++) {
+            const x = startX + i * (nw + gap);
+            const isPulse = i === pulseIdx;
+            ctx.fillStyle = isPulse ? 'rgba(100,255,218,0.15)' : 'rgba(255,255,255,0.04)';
+            ctx.strokeStyle = isPulse ? '#64ffda' : 'rgba(255,255,255,0.1)';
+            ctx.lineWidth = isPulse ? 1.5 : 1;
+            ctx.beginPath();
+            ctx.roundRect(x, y, nw, nh, 5);
+            ctx.fill();
+            ctx.stroke();
+            ctx.fillStyle = isPulse ? '#64ffda' : 'rgba(255,255,255,0.3)';
+            ctx.font = '9px JetBrains Mono';
+            ctx.textAlign = 'center';
+            ctx.fillText((i + 1) * 10, x + nw / 2, y + 15);
+            // Arrow
+            if (i < nodes - 1) {
+              const ax = x + nw + 4;
+              const ay = y + nh / 2;
+              ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+              ctx.lineWidth = 1;
+              ctx.beginPath();
+              ctx.moveTo(ax, ay);
+              ctx.lineTo(ax + gap - 8, ay);
+              ctx.stroke();
+              ctx.fillStyle = 'rgba(255,255,255,0.2)';
+              ctx.beginPath();
+              ctx.moveTo(ax + gap - 8, ay - 3);
+              ctx.lineTo(ax + gap - 3, ay);
+              ctx.lineTo(ax + gap - 8, ay + 3);
+              ctx.fill();
+            }
+          }
+        }
+
+        function drawDequePreview(ctx, w, h, frame) {
+          ctx.clearRect(0, 0, w, h);
+          const cx = w / 2, cy = h / 2;
+          const r = Math.min(w, h) * 0.32;
+          const slots = 8;
+          const activeSlot = Math.floor(frame / 25) % slots;
+
+          for (let i = 0; i < slots; i++) {
+            const angle = (Math.PI * 2 / slots) * i - Math.PI / 2;
+            const x = cx + Math.cos(angle) * r;
+            const y = cy + Math.sin(angle) * r;
+            const isActive = i === activeSlot;
+            ctx.fillStyle = isActive ? 'rgba(24,255,255,0.2)' : 'rgba(255,255,255,0.04)';
+            ctx.strokeStyle = isActive ? '#18ffff' : 'rgba(255,255,255,0.08)';
+            ctx.lineWidth = isActive ? 1.5 : 1;
+            ctx.beginPath();
+            ctx.arc(x, y, 8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+          // Head/tail labels
+          const headAngle = (Math.PI * 2 / slots) * activeSlot - Math.PI / 2;
+          const tailAngle = (Math.PI * 2 / slots) * ((activeSlot + 4) % slots) - Math.PI / 2;
+          ctx.font = '7px Inter';
+          ctx.fillStyle = '#18ffff';
+          ctx.textAlign = 'center';
+          ctx.fillText('H', cx + Math.cos(headAngle) * (r + 14), cy + Math.sin(headAngle) * (r + 14) + 3);
+          ctx.fillStyle = '#b388ff';
+          ctx.fillText('T', cx + Math.cos(tailAngle) * (r + 14), cy + Math.sin(tailAngle) * (r + 14) + 3);
+        }
+
+        function drawHeapPreview(ctx, w, h, frame) {
+          ctx.clearRect(0, 0, w, h);
+          const nodes = [5, 10, 15, 20, 25, 18, 30];
+          const positions = [];
+          const topY = 8;
+          const levelH = 18;
+          for (let i = 0; i < nodes.length; i++) {
+            const level = Math.floor(Math.log2(i + 1));
+            const nInLevel = Math.pow(2, level);
+            const posInLevel = i - (nInLevel - 1);
+            const sw = w / nInLevel;
+            positions.push({ x: sw * posInLevel + sw / 2, y: topY + level * levelH });
+          }
+          const pulseIdx = Math.floor(frame / 35) % nodes.length;
+          // Edges
+          for (let i = 1; i < positions.length; i++) {
+            const pi = Math.floor((i - 1) / 2);
+            ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(positions[pi].x, positions[pi].y);
+            ctx.lineTo(positions[i].x, positions[i].y);
+            ctx.stroke();
+          }
+          // Nodes
+          for (let i = 0; i < positions.length; i++) {
+            const p = positions[i];
+            const isPulse = i === pulseIdx;
+            ctx.fillStyle = i === 0 ? 'rgba(245,166,35,0.3)' : isPulse ? 'rgba(68,138,255,0.25)' : 'rgba(68,138,255,0.1)';
+            ctx.strokeStyle = i === 0 ? '#f5a623' : isPulse ? '#448aff' : 'rgba(68,138,255,0.2)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 7, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          }
+        }
+
+        function drawTreePreview(ctx, w, h, frame) {
+          ctx.clearRect(0, 0, w, h);
+          // Simple BST shape
+          const positions = [
+            { x: w * 0.5, y: 10 },
+            { x: w * 0.3, y: 28 },
+            { x: w * 0.7, y: 28 },
+            { x: w * 0.18, y: 46 },
+            { x: w * 0.42, y: 46 },
+            { x: w * 0.58, y: 46 },
+            { x: w * 0.82, y: 46 },
+          ];
+          const edges = [[0,1],[0,2],[1,3],[1,4],[2,5],[2,6]];
+          const pulseIdx = Math.floor(frame / 30) % positions.length;
+          const colors = ['#ef5350', '#ef5350', 'rgba(20,20,20,1)', 'rgba(20,20,20,1)', '#ef5350', 'rgba(20,20,20,1)', '#ef5350'];
+          // Edges
+          edges.forEach(([a, b]) => {
+            ctx.strokeStyle = 'rgba(255,255,255,0.08)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(positions[a].x, positions[a].y);
+            ctx.lineTo(positions[b].x, positions[b].y);
+            ctx.stroke();
+          });
+          // Nodes
+          positions.forEach((p, i) => {
+            const isPulse = i === pulseIdx;
+            const isRed = colors[i] === '#ef5350';
+            ctx.fillStyle = isPulse ? (isRed ? 'rgba(229,57,53,0.35)' : 'rgba(40,40,40,0.8)') : (isRed ? 'rgba(229,57,53,0.2)' : 'rgba(40,40,40,0.5)');
+            ctx.strokeStyle = isPulse ? (isRed ? '#ef5350' : 'rgba(255,255,255,0.2)') : (isRed ? 'rgba(229,57,53,0.4)' : 'rgba(255,255,255,0.1)');
+            ctx.lineWidth = isPulse ? 1.5 : 1;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 6, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+          });
+        }
+      })();
     </script>
   </body>
 </html>
